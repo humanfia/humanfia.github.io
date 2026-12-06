@@ -28,13 +28,6 @@ const REPO = 'https://github.com/humanfia/hoa'
 
     <div class="hr-side">
       <div v-reveal="80" class="hr-card">
-        <p class="hoa-kicker">The flows</p>
-        <p>
-          In <a href="https://github.com/humanfia/flowverse" target="_blank" rel="noreferrer">humanfia/flowverse</a>.
-          Start with the <a href="/flows/recursive-lean-prover">recursive Lean prover</a>.
-        </p>
-      </div>
-      <div v-reveal="140" class="hr-card">
         <p class="hoa-kicker">The proofs, as datasets</p>
         <p>
           On <a href="https://huggingface.co/humanfia-lab" target="_blank" rel="noreferrer">Hugging Face</a>,
@@ -44,7 +37,7 @@ const REPO = 'https://github.com/humanfia/hoa'
           is public, at the authors' request.
         </p>
       </div>
-      <div v-reveal="200" class="hr-card hr-runs">
+      <div v-reveal="140" class="hr-card hr-runs">
         <p class="hoa-kicker">Runs on Humanize</p>
         <p>
           All runs are flows on <a href="/humanize/">Humanize</a>. PutnamBench is a Ralph

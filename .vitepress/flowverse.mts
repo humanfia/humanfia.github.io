@@ -45,7 +45,7 @@ export interface Release {
 
 /** A flow module: one directory under `flows/` in the flowverse, and every version of it. */
 export interface Module {
-  /** What hmz calls it: `aot`, or `alice/kernel` for somebody else's. */
+  /** What hmz calls it: `rlar`, or `alice/kernel` for somebody else's. */
   name: string
   /** Whose it is: null for Humanfia's own, listed by name alone. */
   owner: string | null
@@ -54,8 +54,9 @@ export interface Module {
   latest: Release
   /** What GitHub says about the repository the newest version is released from. */
   repo: { url: string; description: string; stars: number; pushed: string }
-  /** The newest version's README, at the commit it pins: its opening paragraph, and the whole. */
-  readme: { summary: string; markdown: string }
+  /** The newest version's README, at the commit it pins: its opening paragraph, the whole, and
+   *  the directory it is in (its `subdir`, or "" for the root), which its relative links are to. */
+  readme: { summary: string; markdown: string; dir: string }
 }
 
 export interface Flowverse {
@@ -157,6 +158,14 @@ async function readNetwork(): Promise<Flowverse> {
   const raw = (repo: string, ref: string, path: string) =>
     get(`https://raw.githubusercontent.com/${repo}/${ref}/${path}`).then((r) => r.text())
 
+  const readmeOf = async ({ repo, commit, subdir }: Release): Promise<{ markdown: string; dir: string }> => {
+    if (subdir) {
+      const own = await raw(repo, commit, `${subdir}/README.md`).catch(() => '')
+      if (own) return { markdown: own, dir: subdir }
+    }
+    return { markdown: await raw(repo, commit, 'README.md').catch(() => ''), dir: '' }
+  }
+
   const modules = await Promise.all(
     [...found].map(async ([name, { owner, files }]): Promise<Module> => {
       const releases = await Promise.all(files.map(async (path) => manifest(await raw(FLOWVERSE, BRANCH, path))))
@@ -167,8 +176,9 @@ async function readNetwork(): Promise<Flowverse> {
           (r) => r.json() as Promise<{ html_url: string; description: string | null; stargazers_count: number; pushed_at: string }>,
         ),
         // At the commit the newest release pins: the README of the code hmz installs, not of
-        // whatever is on main this afternoon.
-        raw(latest.repo, latest.commit, 'README.md').catch(() => ''),
+        // whatever is on main this afternoon. The flow's own, beside it, where a repository holds
+        // several flows (humanfia/flows); else the repository's.
+        readmeOf(latest),
       ])
       return {
         name,
@@ -181,7 +191,11 @@ async function readNetwork(): Promise<Flowverse> {
           stars: meta.stargazers_count,
           pushed: meta.pushed_at,
         },
-        readme: { summary: summary(readme.replace(/^#[^\n]*\n/, '')), markdown: readme },
+        readme: {
+          summary: summary(readme.markdown.replace(/^#[^\n]*\n/, '')),
+          markdown: readme.markdown,
+          dir: readme.dir,
+        },
       }
     }),
   )
@@ -213,7 +227,7 @@ export function loadFlowverse(): Promise<Flowverse> {
   return shared.__flowverse
 }
 
-/** The slug a module's generated page lives at: `aot`, or `alice-kernel`. */
+/** The slug a module's generated page lives at: `rlar`, or `alice-kernel`. */
 export const slugOf = (name: string) => name.replace(/[/_:]+/g, '-').toLowerCase()
 
 // `node .vitepress/flowverse.mts`: read it from the network, and keep what it said.

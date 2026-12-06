@@ -86,7 +86,7 @@ Things to know:
   of those projects documentation, delete its page here in the same change that turns its
   repository's Pages on.
 - **Links are paths.** A link to another repository's site is written from the root,
-  `/humanize/user/first-run`, like any link here. `.vitepress/other-sites.ts` lists those
+  `/humanize/tutorials/first-task-terminal`, like any link here. `.vitepress/other-sites.ts` lists those
   sites: the build leaves links to them out of its dead-link check, the theme has the browser
   load them instead of the router, and `pnpm check:docs` fetches every one.
 - **One bar, one footer.** The nav's links, the social link and the footer's lines are the

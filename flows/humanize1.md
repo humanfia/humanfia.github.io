@@ -36,5 +36,4 @@ A builder works through the plan; a fresh reviewer checks each round, then the w
 
 <FlowPlayer flow="humanize1-rlcr" />
 
-See also: [rlar](/flows/rlar), the same loop without a plan, and
-[recursive_lean_prover](/flows/recursive-lean-prover), built out of `gen-plan` and `rlcr`.
+See also: [rlar](/flows/rlar), the same loop without a plan.

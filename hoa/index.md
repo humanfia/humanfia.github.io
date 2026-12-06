@@ -16,7 +16,6 @@ pageClass: hoa-page
 
 links:
   - { text: humanfia/hoa, href: https://github.com/humanfia/hoa }
-  - { text: The flows, href: /flows/recursive-lean-prover }
   - { text: Datasets, href: https://huggingface.co/humanfia-lab }
 
 # The record, one tile per exam. `lean: true` is what the filter on the board reads: the result

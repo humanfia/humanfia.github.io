@@ -5,7 +5,7 @@
 // build time (`flowverse.data.mts`), never written on the page, so a new release shows up here
 // on the next build without anybody editing a page.
 //
-// <FlowFacts flow="aot" /> on a hand-written page, by its name in FLOWS; a page generated from
+// <FlowFacts flow="rlar" /> on a hand-written page, by its name in FLOWS; a page generated from
 // the flowverse passes `module` instead, since it has no entry there.
 import { computed } from 'vue'
 
@@ -70,7 +70,7 @@ const day = (iso: string) => iso.slice(0, 10)
         <div>
           <dt>release</dt>
           <dd>
-            <a :href="`${shipped.repo.url}/tree/${shipped.latest.commit}`">{{ shipped.latest.ref || shipped.versions[0] }}</a>
+            <a :href="`${shipped.repo.url}/tree/${shipped.latest.commit}${shipped.latest.subdir ? `/${shipped.latest.subdir}` : ''}`">{{ shipped.latest.ref || shipped.versions[0] }}</a>
             · commit <code>{{ shipped.latest.commit.slice(0, 7) }}</code>
           </dd>
         </div>

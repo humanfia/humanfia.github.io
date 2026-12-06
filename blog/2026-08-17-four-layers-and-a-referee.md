@@ -232,13 +232,13 @@ Here is the whole of it in one picture.
 Kimi Code, Qwen Code, pi and opencode, plus any agent that speaks the Agent Client Protocol, and
 a person at the keyboard, who can take a role like any agent. Each CLI is driven through the
 interface it already serves, and runs on its own sign-in or on an
-[account](/humanize/features/accounts) you add. The frontier moves every
+[account](/humanize/user/accounts) you add. The frontier moves every
 few weeks, and the wrapper around one vendor is the least valuable thing in this picture.<Sidenote>This
 section was updated in October 2026 to match humanize as it is today: more backends, the flows
 that now ship built in, and the runtime's real layers.</Sidenote>
 
 **Humanize, the runtime.** [Humanize](/humanize/) is one layer in two halves. The lower
-half, [coganchor](/humanize/features/anchor), is the only part that knows how to drive a CLI: which backend a role is, which
+half, [coganchor](/humanize/user/runtimes), is the only part that knows how to drive a CLI: which backend a role is, which
 account it runs as, which machine its turns land on, where a turn goes when that place cannot
 take it, and what its tokens cost. Nothing above it reaches past it to a driver.
 
