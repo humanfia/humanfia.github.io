@@ -157,4 +157,4 @@ Chase:
 The work needs a runtime that can express any of these variations as a short piece of Python,
 run it for a day on real hardware and record every turn on one clock. That is what
 [Humanize](/humanize/) is. How it works underneath is in
-[its documentation](/humanize/features/).
+[its documentation](/humanize/user/).
