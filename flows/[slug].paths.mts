@@ -12,14 +12,15 @@ import { FLOWS } from '../.vitepress/theme/flows'
 /** A README is written for GitHub, and this puts it on a page of ours: its own title goes
  *  (ours replaces it, with the flow's name as hmz calls it), as do its badges and its table of
  *  contents (the page has an outline), and every relative link and image -- inline, with a
- *  title, by reference, or in raw HTML -- is pointed back at the repository, since none of them
- *  exist on this site. A link to docs.humanfia.ai, where the documentation was until it was
+ *  title, by reference, or in raw HTML -- is pointed back at the repository, from the directory
+ *  the README is in, since none of them exist on this site. A link to docs.humanfia.ai, where the documentation was until it was
  *  folded into humanfia.ai, is sent to the same path here: a release pins the README it was cut
  *  with. Code is left as it was written. The whole is wrapped in `v-pre`, so a
  *  `{{` anywhere in it is text rather than Vue. */
-export function adapt(markdown: string, repo: string, commit: string): string {
-  const blob = `https://github.com/${repo}/blob/${commit}/`
-  const raw = `https://raw.githubusercontent.com/${repo}/${commit}/`
+export function adapt(markdown: string, repo: string, commit: string, dir = ''): string {
+  const under = dir ? `${dir}/` : ''
+  const blob = `https://github.com/${repo}/blob/${commit}/${under}`
+  const raw = `https://raw.githubusercontent.com/${repo}/${commit}/${under}`
   const away = /^(?:[a-z][a-z0-9+.-]*:|#|\/\/)/i
   const at = (base: string, path: string) => (away.test(path) ? path : base + path.replace(/^\.?\//, ''))
   const outside = (text: string) =>
@@ -72,7 +73,7 @@ export default {
           `Nobody has written this flow a page of its own yet, so this is its README, as of the release above. Its roles, params and what ends it are there; [Humanize's documentation](/humanize/) says how flows are run.`,
           ':::',
           '',
-          adapt(module.readme.markdown, module.latest.repo, module.latest.commit),
+          adapt(module.readme.markdown, module.latest.repo, module.latest.commit, module.readme.dir),
         ].join('\n'),
       }))
   },

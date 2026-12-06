@@ -22,7 +22,7 @@
    How the catalogue is sorted: by how the agents in a flow work together.
    ------------------------------------------------------------------------------------------ */
 
-export type Kind = 'talk' | 'solo' | 'relay' | 'tidy' | 'checked' | 'lanes' | 'split'
+export type Kind = 'talk' | 'solo' | 'relay' | 'tidy' | 'checked' | 'lanes'
 
 export interface KindInfo {
   id: Kind
@@ -47,14 +47,13 @@ export const KINDS: KindInfo[] = [
     how: 'One agent makes, and a fresh one, which never saw it made, judges it.',
   },
   { id: 'lanes', said: 'Parallel lanes', how: 'Several workspaces, each with agents of its own, at the same time.' },
-  { id: 'split', said: 'Divide and conquer', how: 'The task splits into parts, and each part runs the same line.' },
 ]
 
 /* ------------------------------------------------------------------------------------------
    What a reader may be trying to get done with a flow.
    ------------------------------------------------------------------------------------------ */
 
-export type Job = 'talk' | 'grind' | 'review' | 'pair' | 'plan' | 'parallel' | 'score' | 'lean' | 'write'
+export type Job = 'talk' | 'grind' | 'review' | 'pair' | 'plan' | 'parallel' | 'score'
 
 /* ------------------------------------------------------------------------------------------
    The flows.
@@ -242,19 +241,6 @@ export const FLOWS: Flow[] = [
     featured: 2,
   },
   {
-    name: 'aot',
-    slug: 'aot',
-    module: 'aot',
-    link: '/flows/aot',
-    roles: 'writer · critic',
-    said: 'Writes a flow from your description, and lands it once it loads, runs on fakes and passes a critic.',
-    ends: 'the flow lands, or the repairs run out',
-    keeps: '',
-    jobs: ['write'],
-    kind: 'checked',
-    scene: 'aot',
-  },
-  {
     name: 'flame_chasoid:parallel',
     slug: 'parallel-flame-chase',
     module: 'flame_chasoid',
@@ -280,19 +266,6 @@ export const FLOWS: Flow[] = [
     kind: 'lanes',
     scene: 'parallel_flame_chase_git_pr',
     featured: 3,
-  },
-  {
-    name: 'recursive_lean_prover',
-    slug: 'recursive-lean-prover',
-    module: 'recursive_lean_prover',
-    link: '/flows/recursive-lean-prover',
-    roles: 'worker · reviewer',
-    said: 'A Lean theorem, split into lemmas that are each planned, proved and formalized in a worktree of their own.',
-    ends: 'the root theorem is proved, or refused',
-    keeps: 'the lemmas proved so far, their branches and the wiki',
-    jobs: ['lean'],
-    kind: 'split',
-    scene: 'recursive_lean_prover',
   },
 ]
 
@@ -844,60 +817,6 @@ export const SCENES: Record<string, Scene> = {
       'The builder works until it believes the whole plan is done; the round’s checks run, and what the reviewer finds is what the builder hears next, in the same session. Once the reviewer finds nothing left, a code review of the whole change has to come back clean too.',
   },
 
-  // The gates refuse the first draft, which never ends in the world whose agent never says it
-  // is done; the refusal goes back word for word, and the repaired draft passes both checks.
-  aot: {
-    of: 'aot',
-    beat: 150,
-    envs: [
-      { id: 'scratch', name: 'a scratch directory' },
-      { id: 'fakes', name: 'three fake worlds' },
-    ],
-    roles: [
-      { id: 'writer', name: 'writer', note: 'one session throughout', kind: 'maker', env: 'scratch' },
-      { id: 'critic', name: 'critic', note: 'a new session, reads only', kind: 'checker', env: 'scratch' },
-      { id: 'gates', name: 'the gates', note: 'Humanize, no model', kind: 'program', env: 'fakes' },
-    ],
-    turns: [
-      { id: 'w1', role: 'writer', at: 0, label: 'draws up a spec', session: 'new', does: 'plan' },
-      { id: 'w2', role: 'writer', at: 1, label: 'drafts the flow', session: 'held', pass: tree('the draft', 'g1') },
-      {
-        id: 'g1',
-        role: 'gates',
-        at: 2,
-        label: 'runs it on fakes',
-        session: 'none',
-        pass: text('never ends in world 1', 'w3'),
-      },
-      { id: 'w3', role: 'writer', at: 3, label: 'adds max rounds', session: 'held', pass: tree('the draft, repaired', 'g2') },
-      {
-        id: 'g2',
-        role: 'gates',
-        at: 4,
-        label: 'runs it on fakes',
-        session: 'none',
-        pass: text('ends in all three', 'c1'),
-      },
-      {
-        id: 'c1',
-        role: 'critic',
-        at: 5,
-        label: 'reads it fresh',
-        session: 'new',
-        does: 'read',
-        pass: text('approved: it lands', 'end'),
-      },
-    ],
-    loop: { from: 'c1', to: 'w3', said: 'a refusal goes back word for word, up to repairs times' },
-    ends: [
-      { is: 'done', said: 'approved: the flow lands' },
-      { is: 'fail', said: 'repairs run out, and you say no' },
-      BUDGET,
-    ],
-    caption:
-      'A draft lands only once Humanize has loaded it, it has ended on its own in three fake worlds, and a critic that never saw it written approves it. A refusal at any of them goes back to the writer, word for word.',
-  },
-
   // Lane 3 fails twice in a row and is held until the objective is replanned, while the other
   // two lanes go on.
   parallel_flame_chase: {
@@ -1020,81 +939,5 @@ export const SCENES: Record<string, Scene> = {
     ends: [BUDGET, { is: 'you', said: 'you stop it' }],
     caption:
       'No reviewer: two lanes measure a pull request with pfc evaluate, and only the best receipt that beats main is merged. The repository refuses any main that is not the tree that was measured.',
-  },
-
-  // The prose proof is turned down once, at its first invalid step, before it holds; then the
-  // lemma splits, and is formalized once its children are proved.
-  recursive_lean_prover: {
-    of: 'recursive_lean_prover',
-    beat: 140,
-    envs: [
-      { id: 'repo', name: 'your Lean repository' },
-      { id: 'wt', name: 'the lemma’s own worktree' },
-    ],
-    roles: [
-      { id: 'worker', name: 'worker', note: 'a new session a turn', kind: 'maker', env: 'repo' },
-      { id: 'reviewer', name: 'reviewer', note: 'a new session a turn', kind: 'checker', env: 'repo' },
-      { id: 'lean', name: 'worker, as builder', note: 'rlcr, in the worktree', kind: 'maker', env: 'wt' },
-      { id: 'check', name: 'comparator', note: 'your script, no model', kind: 'program', env: 'wt' },
-    ],
-    turns: [
-      { id: 'p', role: 'worker', at: 0, label: 'one plan', session: 'new', does: 'plan', calls: 'humanize1:gen-plan' },
-      { id: 'n1', role: 'worker', at: 1, label: 'proof in prose', session: 'new', pass: text('the proof', 'r1') },
-      {
-        id: 'r1',
-        role: 'reviewer',
-        at: 2,
-        label: 'audits each step',
-        session: 'new',
-        does: 'read',
-        pass: text('invalid at step 3', 'n2'),
-      },
-      { id: 'n2', role: 'worker', at: 3, label: 'revises step 3', session: 'new', pass: text('the proof, revised', 'r2') },
-      {
-        id: 'r2',
-        role: 'reviewer',
-        at: 4,
-        label: 'audits it again',
-        session: 'new',
-        does: 'read',
-        pass: text('valid', 'd'),
-      },
-      {
-        id: 'd',
-        role: 'worker',
-        at: 5,
-        label: 'splits it in two',
-        session: 'new',
-        does: 'plan',
-        pass: text('children proved', 'f'),
-      },
-      {
-        id: 'f',
-        role: 'lean',
-        at: 8,
-        label: 'Lean, on a branch',
-        session: 'new',
-        calls: 'humanize1:rlcr',
-        pass: tree('the candidate', 'c'),
-      },
-      { id: 'c', role: 'check', at: 9, label: 'comparator passes', session: 'none', pass: tree('the same candidate', 'a') },
-      {
-        id: 'a',
-        role: 'reviewer',
-        at: 10,
-        label: 'reruns it: accepted',
-        session: 'new',
-        does: 'read',
-        pass: text('into the wiki', 'end'),
-      },
-    ],
-    split: { at: 'd', into: 2, said: 'each lemma runs this same line, at once' },
-    ends: [
-      { is: 'done', said: 'the root theorem is proved' },
-      { is: 'fail', said: 'the root theorem is refused' },
-      BUDGET,
-    ],
-    caption:
-      'One lemma of the proof. Its prose proof is revised from the reviewer’s first invalid step until it holds; then it splits, and each child lemma runs this same line a level down, at once. Once they are proved it is formalized, and accepted into the wiki.',
   },
 }
