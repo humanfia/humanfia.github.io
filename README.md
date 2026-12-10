@@ -15,7 +15,7 @@ pnpm dev      # local preview
 pnpm build    # build into .vitepress/dist
 ```
 
-Pages are Markdown: `index.md`, a directory per project (`hoa/`, `hma/`, `kda/`, `flowbench/`),
+Pages are Markdown: `index.md`, a directory per project (`hoa/`, `hma/`, `kda/`),
 `flows/`, `about/`, and one file per post in `news/` or `blog/`. Files in `public/` are
 published as they are. The Humanize page is not here: it is the front page of Humanize's own
 documentation, in [humanfia/humanize](https://github.com/humanfia/humanize) (`docs/`).
@@ -106,7 +106,9 @@ Things to know:
 
 The projects were at `humanfia.ai/projects/<project>` and the documentation at
 `docs.humanfia.ai/<repository>/` until 2026-11-17. `public/projects/` holds a redirect for each
-old project page; docs.humanfia.ai is retired and answers nothing.
+old project page; docs.humanfia.ai is retired and answers nothing. FlowBench was taken off the
+site on 2026-12-10: `public/flowbench/index.html` and `public/projects/flowbench.html` send both
+of its old addresses to the home page.
 
 ### Deploying
 

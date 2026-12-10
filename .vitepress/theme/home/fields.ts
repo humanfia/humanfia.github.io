@@ -411,12 +411,11 @@ function palette(el: Element) {
 
 /**
  * The architecture, as four flat planes in space: flows over the runtime over the agents over the
- * results. As the reader moves down the five paragraphs beside it, the stack turns and one
- * layer at a time is the subject; work falls through all four as small square blocks; and at the
- * end the one arrow that runs the other way -- the benchmark's -- carries the winner back up to
- * the top, in the page's one green.
+ * results. As the reader moves down the four paragraphs beside it, one per layer, the stack
+ * turns and one layer at a time is the subject, edged in the page's one green; and work falls
+ * through all four as small square blocks.
  *
- * `target` is set from the scroll, 0..1 across the five paragraphs; `progress` follows it on a
+ * `target` is set from the scroll, 0..1 across the four paragraphs; `progress` follows it on a
  * critically damped spring, so a flick of the wheel turns the stack rather than jumping it.
  */
 export class StackField {
@@ -450,7 +449,7 @@ export class StackField {
   }
 
   focus(k: number) {
-    return clamp(1 - Math.abs(this.progress * 5 - 0.5 - k) * 1.15)
+    return clamp(1 - Math.abs(this.progress * LAYERS.length - 0.5 - k) * 1.15)
   }
 
   private follow(time: number) {
@@ -475,9 +474,8 @@ export class StackField {
     const p = this.progress
     const narrow = width < 640
     const unit = Math.min(width * (narrow ? 0.3 : 0.25), height * 0.3)
-    // The stack sits a little right of centre, and slides left at the end to make room for the
-    // FlowBench's arrow on its right.
-    const cx = width / 2 + unit * ((narrow ? 0 : 0.3) - this.focus(4) * (narrow ? 0.45 : 0.75))
+    // The stack sits a little right of centre, clear of the paragraphs on its left.
+    const cx = width / 2 + unit * (narrow ? 0 : 0.3)
     const cy = height / 2 + unit * 0.05
     const gap = this.still ? 0.56 : lerp(0.3, 0.56, easeInOut(span(p, 0, 0.2)))
     const yaw = 0.55 + p * 0.85 + this.pointer.x * 0.18
@@ -568,51 +566,6 @@ export class StackField {
       ctx.fill()
     }
 
-    // FlowBench's arrow: from the results back up to the flows, the one that runs the
-    // other way. A solid green band with a hard arrowhead, and blocks riding up it.
-    const refOn = this.focus(4)
-    if (refOn > 0.01) {
-      // Held to the right of the stack on screen whichever way the stack has turned: the point
-      // is placed at +d along the camera's own x axis, then handed back as world coordinates.
-      const arc = (u: number) => {
-        const d = 1.45 + Math.sin(Math.PI * u) * 0.45
-        return P(d * Math.cos(yaw), lerp(levels[3], levels[0], u), d * Math.sin(yaw))
-      }
-      const reach = easeOut(clamp(refOn * 1.4))
-      ctx.globalAlpha = refOn
-      ctx.beginPath()
-      const steps = Math.max(2, Math.round(40 * reach))
-      for (let i = 0; i <= steps; i++) {
-        const q = arc((i / steps) * reach * 0.96)
-        i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y)
-      }
-      ctx.lineWidth = 3
-      ctx.lineCap = 'butt'
-      ctx.strokeStyle = green
-      ctx.stroke()
-      ctx.fillStyle = green
-      for (let i = 0; i < 9; i++) {
-        const u = ((i / 9 + t * 0.14) % 1) * reach
-        const q = arc(u)
-        const s = 5 * q.f * (unit / 260)
-        ctx.globalAlpha = refOn * clamp(span(u, 0, 0.1) * span(reach - u, 0, 0.1))
-        ctx.fillRect(q.x - s / 2, q.y - s / 2, s, s)
-      }
-      if (reach > 0.95) {
-        const head = arc(1)
-        const prev = arc(0.94)
-        const ang = Math.atan2(head.y - prev.y, head.x - prev.x)
-        ctx.globalAlpha = refOn
-        ctx.beginPath()
-        ctx.moveTo(head.x + Math.cos(ang) * 8, head.y + Math.sin(ang) * 8)
-        ctx.lineTo(head.x + Math.cos(ang + 2.5) * 12, head.y + Math.sin(ang + 2.5) * 12)
-        ctx.lineTo(head.x + Math.cos(ang - 2.5) * 12, head.y + Math.sin(ang - 2.5) * 12)
-        ctx.closePath()
-        ctx.fill()
-        ctx.font = mono(700, narrow ? 11 : 13)
-        ctx.fillText('FLOWBENCH', head.x, head.y - 18)
-      }
-    }
     ctx.globalAlpha = 1
   }
 

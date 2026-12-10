@@ -13,27 +13,17 @@ import { authorsWithDeps } from './theme/projects'
 // Everything here links to it, as a path, rather than restating it (./other-sites.ts).
 const HOSTNAME = 'https://humanfia.ai'
 
-/** The projects, in the order they are worth reading: the runtime, the referee, the three
- *  applications. Names only -- a list is a list of places, and the sentence explaining each
- *  one is already the first thing on the page it goes to.
+/** Humanize, the one project with a place of its own in the nav. It is labelled the way its own
+ *  README names it, and it is its own repository's site, so the link is followed by the browser
+ *  and not the router (`target`). It is a plain link, first in the bar, rather than the head of
+ *  a Projects menu: the menu's other entries were the applications, HOA, KDA and HMA, and each
+ *  of those is a concrete flow now, so it is drawn in the catalogue at /flows/ with the rest of
+ *  them, and a menu holding one project is a click spent on nothing. RLCR Flow, the Claude Code
+ *  plugin Humanize grew out of, is not a project here either: it lives on as a flow too.
  *
- *  Humanize is labelled the way its own README names it. RLCR Flow, the Claude Code plugin
- *  it grew out of, is not a project here: it lives on as the humanize1 flow, under Flows.
- *
- *  Each project is at /<project>/. Humanize's is its own repository's site, so the link is
- *  followed by the browser and not the router (`target`); the others are pages here. They were
- *  at /projects/<project> until the documentation site was folded into this one, and
- *  public/projects/ still sends each of those on.
- *
- *  The nav's dropdown, and nothing else: a project page is drawn full width, with no sidebar,
- *  so this is the one way between them. There is no longer a page above them either. */
-const PROJECT_LINKS = [
-  { text: 'Humanize', link: '/humanize/', target: '_self' },
-  { text: 'FlowBench', link: '/flowbench/' },
-  { text: 'HOA', link: '/hoa/' },
-  { text: 'KDA', link: '/kda/' },
-  { text: 'HMA', link: '/hma/' },
-]
+ *  FlowBench is gone from here and from the site. /flowbench/ and /projects/flowbench.html are
+ *  kept, in public/, as redirects to the home page, so a link published before is not a 404. */
+const HUMANIZE_LINK = { text: 'Humanize', link: '/humanize/', target: '_self' }
 
 /**
  * The two sections a post can be in, and what each one is called where it is named.
@@ -56,19 +46,18 @@ type Section = keyof typeof SECTIONS
 // file and draws the same bar and the same footer, so a reader crossing from one build to the
 // other sees the page change and nothing round it.
 //
-// Projects is a menu; the rest are plain links. There is no Research menu: Flow Science is a
-// post on the blog, and how Humanize works inside is its own documentation's to say. Flows
-// is a plain link too: the way to a flow is the catalogue at /flows/, which shows every flow
-// at once, drawn, where a menu could only list their names. There is no projects index any more: a page whose whole job
-// was to list six links, when a menu lists the same six without costing a page load, and
-// every one of those pages opens with the sentence the index was paraphrasing. The way in
-// is now the project itself.
+// Every entry is a plain link; there is no menu. Humanize comes first, as itself (above). There
+// is no Research menu: Flow Science is a post on the blog, and how Humanize works inside is its
+// own documentation's to say. Flows is the way to a flow, the applications included: the
+// catalogue at /flows/ shows every flow at once, drawn, where a menu could only list their
+// names. There is no projects index either: a page whose whole job was to list links, when
+// every one of the pages it listed opens with the sentence the index was paraphrasing.
 //
 // Documentation is still not in here. It lives with the project it documents, and the way
 // to it is that project's page -- a Docs menu was a second table of contents for a site
 // this one does not own, and it went stale the moment that site moved a page.
 const NAV = [
-  { text: 'Projects', items: PROJECT_LINKS, activeMatch: '^/(?:flowbench|hoa|kda|hma)/' },
+  HUMANIZE_LINK,
   { text: 'Flows', link: '/flows/', activeMatch: '/flows/' },
   { text: 'Blog', link: '/blog/', activeMatch: '/blog/' },
   { text: 'News', link: '/news/', activeMatch: '/news/' },
@@ -186,7 +175,6 @@ export default defineConfig({
     // navigation. The blog and news indexes are already the whole list (PostMosaic.vue,
     // NewsList.vue), and a post's contents and the posts to read next are its layout's own. The
     // flows' catalogue is their index, and every flow's page leads back to it (FlowsBack.vue).
-    // Each project page is drawn full width, and the nav's menu is the way between them.
     sidebar: {},
 
     socialLinks: SOCIAL_LINKS,
@@ -222,11 +210,7 @@ function chrome() {
   const absolute = (link: string) => (link.startsWith('/') ? `${HOSTNAME}${link}` : link)
   return {
     origin: HOSTNAME,
-    nav: NAV.map((entry) =>
-      'items' in entry
-        ? { text: entry.text, items: entry.items.map(({ text, link }) => ({ text, link: absolute(link) })) }
-        : { text: entry.text, link: absolute(entry.link) },
-    ),
+    nav: NAV.map(({ text, link }) => ({ text, link: absolute(link) })),
     socialLinks: SOCIAL_LINKS,
     footer: { ...FOOTER, message: FOOTER.message.replace(/href="\//g, `href="${HOSTNAME}/`) },
   }

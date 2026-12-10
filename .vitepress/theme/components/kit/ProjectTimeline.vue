@@ -19,7 +19,7 @@
 //     :entries="[
 //       { url: '/news/2026-06-26-putnambench', metric: '670 / 672' },
 //       { url: '/news/2026-10-05-putnambench-672', metric: '672 / 672' },
-//       { title: 'FlowBench opens', pending: true, metric: 'Next' },
+//       { title: 'IMO 2027', pending: true, metric: 'Next' },
 //     ]"
 //   />
 import { computed, ref } from 'vue'
