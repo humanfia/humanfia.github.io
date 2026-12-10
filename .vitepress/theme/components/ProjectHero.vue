@@ -65,7 +65,10 @@ const { frontmatter, page, theme } = useData()
 const project = computed<Project | undefined>(() => frontmatter.value.project)
 const hero = computed<Hero | undefined>(() => frontmatter.value.hero)
 
-/** The projects menu from the nav, so the tabs are the menu and never a second list of it. */
+/** The projects menu from the nav, so the tabs are the menu and never a second list of it. The
+ *  nav has no such menu at the moment -- Humanize is a plain link of its own and the
+ *  applications are flows -- so this finds nothing and the row of tabs is not drawn at all,
+ *  rather than drawn empty; a menu called Projects put back into the nav brings it back. */
 const projects = computed<{ text: string; link: string }[]>(
   () => theme.value.nav?.find((item: { text?: string }) => item.text === 'Projects')?.items ?? [],
 )
@@ -93,7 +96,7 @@ const external = (href: string) => /^https?:/.test(href)
 
     <div class="post-hero-inner">
       <div class="post-hero-copy">
-        <nav class="ph-tabs" aria-label="Projects">
+        <nav v-if="projects.length" class="ph-tabs" aria-label="Projects">
           <a
             v-for="item in projects"
             :key="item.link"

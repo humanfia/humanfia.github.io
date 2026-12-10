@@ -86,21 +86,15 @@ const STEPS = [
     body: 'Proofs checked by Lean, kernels timed on real hardware, models scored on public benchmarks and competitions. The grader is never ours, so a result does not rest on our own judgement.',
     link: { text: 'See the achievements', href: '#achievements' },
   },
-  {
-    tag: 'FlowBench',
-    title: 'FlowBench makes the winning flow the next default.',
-    body: 'FlowBench scores flows against each other on long-horizon work, ours included, with the model held fixed. The winner becomes the next default.',
-    link: { text: 'About FlowBench', href: '/flowbench/' },
-  },
 ]
 const stackEl = ref<HTMLElement | null>(null)
 const stackCanvas = ref<HTMLCanvasElement | null>(null)
-// The five paragraphs are equally tall and scroll like any others; the picture beside them is
+// The four paragraphs are equally tall and scroll like any others; the picture beside them is
 // sticky. Progress is where the middle of the window is down the list, so layer k is the
 // subject exactly when paragraph k is in the middle -- the picture follows the reading.
 const stackP = useScrollProgress(stackEl, (box, vh) => clamp((vh / 2 - box.top) / box.height))
 let stack: StackField | null = null
-const focus = (k: number) => clamp(1 - Math.abs(stackP.value * 5 - 0.5 - k) * 1.15)
+const focus = (k: number) => clamp(1 - Math.abs(stackP.value * STEPS.length - 0.5 - k) * 1.15)
 /** The paragraph being read is at full strength, the others are set back. */
 const stepOn = (k: number) => !motion.value || focus(k) > 0.4
 
@@ -290,7 +284,7 @@ onBeforeUnmount(() => {
     <!-- 2. The argument, as a picture: a model upgraded, the same flow round it, a better score. -->
     <ManifestoScene />
 
-    <!-- 3. How it is put together: flows, runtime, agents, the problems they are tested on, FlowBench. -->
+    <!-- 3. How it is put together: flows, runtime, agents, and the problems they are tested on. -->
     <section class="h-stack" aria-labelledby="stack-title">
       <div class="h-wrap">
         <header class="h-head" v-reveal>
@@ -303,7 +297,7 @@ onBeforeUnmount(() => {
         </div>
         <div ref="stackEl" class="h-steps">
           <article v-for="(s, k) in STEPS" :key="s.tag" class="h-step" :class="{ on: stepOn(k) }">
-            <p class="h-step-tag" :class="{ warm: k === 4 }">{{ String(k + 1).padStart(2, '0') }} · {{ s.tag }}</p>
+            <p class="h-step-tag">{{ String(k + 1).padStart(2, '0') }} · {{ s.tag }}</p>
             <h3>{{ s.title }}</h3>
             <p>{{ s.body }}</p>
             <a class="h-link" :href="s.link.href">{{ s.link.text }} <span aria-hidden="true">›</span></a>

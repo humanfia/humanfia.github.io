@@ -44,8 +44,8 @@ open-source our flows, benchmark them against other flows, and drop ours when th
   <li><b>Reward hacking is the normal failure.</b> Long runs fail by <em>looking</em> finished —
   a narrowed test, a special case, a stub under a confident summary. Our reviewers hunt for
   exactly that.</li>
-  <li><b>We only claim what we have measured.</b> <a href="/flowbench/">FlowBench</a>
-  tests our flows against others, and we remove the ones that lose.</li>
+  <li><b>We only claim what we have measured.</b> We test our flows against
+  others on work with an outside grader, and we remove the ones that lose.</li>
   <li><b>Open source.</b> The runtime, the flows and the reproduction code are open source.
   Every published number comes with what is needed to check it.</li>
 </ol>

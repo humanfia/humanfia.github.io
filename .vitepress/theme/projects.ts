@@ -9,7 +9,6 @@
 //
 // `dependsOn` is what the project's own repository depends on, not what its page mentions:
 //
-//   - FlowBench lists `hmz` as a dependency (humanfia/flowbench-internal, pyproject.toml).
 //   - HOA runs its solvers as Humanize flows (humanfia/hoa README; hoa-qed was merged into it).
 //   - KDA leaves flow orchestration to Humanize (humanfia/KDA-internal README).
 //   - HMA vendors `src/hmz` and ships as a Humanize flow (humanfia/hma).
@@ -34,7 +33,6 @@ export interface Project {
 export const PROJECTS: Record<string, Project> = {
   humanize: { name: 'Humanize', tags: ['Humanize'], leads: ['futrime'], coLeads: [], dependsOn: [] },
   humanize1: { name: 'RLCR Flow', tags: ['RLCR Flow'], leads: ['SihaoLiu'], coLeads: [], dependsOn: [] },
-  flowbench: { name: 'FlowBench', tags: ['FlowBench'], leads: ['futrime'], coLeads: [], dependsOn: ['humanize'] },
   hoa: { name: 'HOA', tags: ['HOA'], leads: ['ZhengyangZhang06'], coLeads: [], dependsOn: ['humanize'] },
   kda: { name: 'KDA', tags: ['KDA'], leads: ['DongyunZou'], coLeads: [], dependsOn: ['humanize'] },
   hma: { name: 'HMA', tags: ['HMA'], leads: [], coLeads: ['antoinegg1', 'futrime'], dependsOn: ['humanize'] },

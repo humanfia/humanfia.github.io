@@ -128,7 +128,7 @@ comparison was added in October 2026.</Sidenote>
 <tr><th>2</th><td><strong>The loop:</strong> <a href="/flows/humanize1">humanize1</a>, <a href="/flows/rlar">RLAR</a> and more <a href="/flows/">flows</a></td></tr>
 <tr><th>3</th><td><strong>Review:</strong> any CLI, fresh every round</td></tr>
 <tr><th>4</th><td><strong>Domains:</strong> KDA, HOA and HMA</td></tr>
-<tr><th>5</th><td><strong>Measurement:</strong> <a href="/flowbench/">FlowBench</a>, ranking flows</td></tr>
+<tr><th>5</th><td><strong>Measurement:</strong> FlowBench, ranking flows</td></tr>
 </tbody></table>
 </template>
 </SwipeCompare>
@@ -260,7 +260,7 @@ scoreboard belongs to somebody else.
 
 ## Why the benchmark is a layer and not a report
 
-[FlowBench](/flowbench/) sits alongside the stack rather than on top of it, and the
+FlowBench sits alongside the stack rather than on top of it, and the
 arrow that matters is the one going back up.
 
 There is a well-known trick where you start a fresh session every turn, so nothing carries over

@@ -140,17 +140,6 @@ const GROUPS: Group[] = [
     ],
   },
   {
-    id: 'flowbench',
-    name: 'FlowBench',
-    href: '/flowbench/',
-    what: 'Scores flows against each other on day-long tasks; the winner becomes the default.',
-    members: [
-      { who: 'futrime', role: 'Lead. The harness, the task format and the scoring.' },
-      { who: 'crmsndu', role: 'Tasks drawn from real engineering work.' },
-      { who: 'JerryGJX', role: 'Kernel and systems tasks.' },
-    ],
-  },
-  {
     id: 'hma',
     formerly: 'hka',
     name: 'HMA',

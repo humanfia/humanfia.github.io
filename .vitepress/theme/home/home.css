@@ -672,7 +672,6 @@
   text-transform: uppercase;
   color: var(--h-ink-2);
 }
-.h-step-tag.warm,
 .h-step.on .h-step-tag {
   color: var(--h-accent);
 }
