@@ -1,6 +1,10 @@
 <script setup lang="ts">
 // The gallery on /flows/: one picture per flow, its name, and a line at most -- the page is
-// for looking, and each flow's own page is where it is explained and played in full.
+// for looking, and each flow's own page is where it is explained and played in full. The name is
+// the flow's full one (`Ralph Loop`, `RLCR`), and under it, as code, the id `-f` takes
+// (`ralph_loop`, `humanize1:<phase>`): a reader looks for a flow by what it is called and runs it
+// by what hmz calls it, and a tile titled with an id would make them learn the second to find the
+// first.
 //
 // Every tile is the same size, so the wall reads as a gallery rather than a ranking: the
 // featured flows come first, then the rest in the order of how the agents in a flow work
@@ -22,7 +26,7 @@ import { withBase } from 'vitepress'
 import { ref } from 'vue'
 
 import { data } from '../../flowverse.data.mts'
-import { FLOWS, KINDS, PROJECT_FLOWS } from '../../flows'
+import { FLOWS, idOf, KINDS, PROJECT_FLOWS } from '../../flows'
 import FlowThumb from './FlowThumb.vue'
 
 // A module told in the chapters of another flow's page (`also`, as `flame_chasoid` is under
@@ -37,7 +41,8 @@ const tiles = [
     .sort((a, b) => (a.featured ?? Infinity) - (b.featured ?? Infinity) || kindOf(a.kind) - kindOf(b.kind))
     .map((one) => ({
       url: withBase(one.link),
-      name: one.phases ? `${one.name}:<phase>` : one.name,
+      title: one.title ?? one.name,
+      id: idOf(one),
       said: one.said,
       scene: one.scene as string | undefined,
     })),
@@ -45,7 +50,8 @@ const tiles = [
     .filter((one) => !written.has(one.name) && !projectSlugs.has(one.slug))
     .map((one) => ({
       url: withBase(`/flows/${one.slug}`),
-      name: one.name,
+      title: one.title || one.name,
+      id: one.name,
       said: one.latest.description || one.summary,
       scene: undefined,
     })),
@@ -79,8 +85,9 @@ const thumbs = ref<Record<string, InstanceType<typeof FlowThumb> | null>>({})
               :scene="tile.scene"
             />
           </div>
+          <h3>{{ tile.title }}</h3>
           <!-- A line may break after each colon, so `humanize1:<phase>` wraps at its parts. -->
-          <h3><template v-for="(part, n) in tile.name.split(':')" :key="n"><template v-if="n">:<wbr /></template>{{ part }}</template></h3>
+          <code class="id"><template v-for="(part, n) in tile.id.split(':')" :key="n"><template v-if="n">:<wbr /></template>{{ part }}</template></code>
           <p v-if="tile.said">{{ tile.said }}</p>
         </a>
       </li>
@@ -200,14 +207,13 @@ const thumbs = ref<Record<string, InstanceType<typeof FlowThumb> | null>>({})
     var(--flow-panel);
 }
 
-/* A flow's name is what `-f` and `$` take, so it is set as code, and breaks anywhere rather than
-   overflowing its tile. */
+/* A flow's full name is a name, so it is set in the page's own face; it may still be long, and
+   breaks anywhere rather than overflowing its tile. */
 .tile h3 {
   margin: 0;
   padding: 14px 16px 0;
   border: 0;
-  font-family: var(--vp-font-family-mono);
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 700;
   line-height: 1.35;
   letter-spacing: -0.01em;
@@ -218,6 +224,18 @@ const thumbs = ref<Record<string, InstanceType<typeof FlowThumb> | null>>({})
 
 .tile:hover h3 {
   color: var(--vp-c-brand-1);
+}
+
+/* The id under it is what `-f` and `$` take, so it is code: small, quiet, and on a line of its
+   own, the way a command sits under what it does. */
+.tile .id {
+  align-self: flex-start;
+  margin: 4px 16px 0;
+  padding: 0;
+  background: none;
+  font-size: 12px;
+  color: var(--vp-c-text-2);
+  overflow-wrap: anywhere;
 }
 
 .tile p {
@@ -231,7 +249,7 @@ const thumbs = ref<Record<string, InstanceType<typeof FlowThumb> | null>>({})
   text-overflow: ellipsis;
 }
 
-.tile h3:last-child {
-  padding-bottom: 16px;
+.tile .id:last-child {
+  margin-bottom: 16px;
 }
 </style>

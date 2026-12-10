@@ -5,11 +5,16 @@
 // build time (`flowverse.data.mts`), never written on the page, so a new release shows up here
 // on the next build without anybody editing a page.
 //
-// <FlowFacts flow="rlar" /> on a hand-written page, by its name in FLOWS; a page generated from
+// <FlowFacts flow="rlar" /> on a hand-written page, by its id in FLOWS; a page generated from
 // the flowverse passes `module` instead, since it has no entry there. A chapter of a page that
 // tells several flows -- Flame-Chase's, whose variants `flame_chasoid` releases -- passes the
 // module and `run`, the one flow in it the chapter is about, as `-f` takes it:
 // <FlowFacts module="flame_chasoid" run="flame_chasoid:parallel" />.
+//
+// The page's title is the flow's full name (`Ralph Loop`, `RLCR`); this strip is where the id
+// hmz knows it by is written down, as code -- every flow `-f` takes from it, which for a module of
+// several is one per phase, and for a chapter the one it runs -- since a reader who has found a
+// flow by its name next needs what to type to run it.
 import { computed } from 'vue'
 
 import { data } from '../../flowverse.data.mts'
@@ -45,6 +50,17 @@ const direct = computed(() => {
   return `git+https://github.com/${m.latest.repo}@${m.latest.ref || m.latest.commit}#${m.latest.subdir}${phase}`
 })
 
+/** The ids `-f` takes for what this page is about: the one a chapter runs, the flow's own, one
+ *  per phase of a module of several, or the module's name for a page made from a README, where
+ *  nothing else is known. */
+const ids = computed(() => {
+  if (props.run) return [props.run]
+  const one = entry.value
+  if (one?.phases) return one.phases.map((phase) => `${one.name}:${phase}`)
+  if (one) return [one.name]
+  return moduleName.value ? [moduleName.value] : []
+})
+
 const deps = computed(() => Object.entries(shipped.value?.latest.dependencies ?? {}))
 const day = (iso: string) => iso.slice(0, 10)
 </script>
@@ -54,8 +70,9 @@ const day = (iso: string) => iso.slice(0, 10)
     <template v-if="builtin">
       <div class="badge"><span class="sq" />ships with Humanize</div>
       <p class="how">
-        Nothing to install: it is in <code>hmz</code> from the first run, and is all there is
-        to run until a flow is installed.
+        Nothing to install: it is in <code>hmz</code> from the first run, as
+        <template v-for="(one, n) in ids" :key="one"><code>{{ one }}</code>{{ n < ids.length - 1 ? ', ' : '' }}</template>,
+        and is all there is to run until a flow is installed.
       </p>
     </template>
 
@@ -74,6 +91,12 @@ const day = (iso: string) => iso.slice(0, 10)
       </p>
       <pre class="direct"><code>hmz exec -f '{{ direct }}' …</code></pre>
       <dl>
+        <div>
+          <dt>{{ ids.length > 1 ? 'ids' : 'id' }}</dt>
+          <dd>
+            <template v-for="(one, n) in ids" :key="one"><code>{{ one }}</code>{{ n < ids.length - 1 ? ' · ' : '' }}</template>
+          </dd>
+        </div>
         <div>
           <dt>repository</dt>
           <dd><a :href="shipped.repo.url">{{ shipped.latest.repo }}</a></dd>
