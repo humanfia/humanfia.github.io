@@ -25,7 +25,9 @@ import { data } from '../../flowverse.data.mts'
 import { FLOWS, KINDS, PROJECT_FLOWS } from '../../flows'
 import FlowThumb from './FlowThumb.vue'
 
-const written = new Set(FLOWS.map((one) => one.module).filter(Boolean))
+// A module told in the chapters of another flow's page (`also`, as `flame_chasoid` is under
+// Flame-Chase) is drawn by that flow's tile, so it gets no tile of its own either.
+const written = new Set(FLOWS.flatMap((one) => [one.module, ...(one.also ?? [])]).filter(Boolean))
 const projectSlugs = new Set(PROJECT_FLOWS.map((one) => one.slug))
 const kindOf = (id: string) => KINDS.findIndex((kind) => kind.id === id)
 
@@ -77,7 +79,7 @@ const thumbs = ref<Record<string, InstanceType<typeof FlowThumb> | null>>({})
               :scene="tile.scene"
             />
           </div>
-          <!-- A line may break after each colon, so `flame_chasoid:parallel_git_pr` wraps at its parts. -->
+          <!-- A line may break after each colon, so `humanize1:<phase>` wraps at its parts. -->
           <h3><template v-for="(part, n) in tile.name.split(':')" :key="n"><template v-if="n">:<wbr /></template>{{ part }}</template></h3>
           <p v-if="tile.said">{{ tile.said }}</p>
         </a>

@@ -14,4 +14,4 @@ when "is it done?" should not be answered by the agent that did the work.
 
 <FlowPlayer flow="rlar" />
 
-See also: [humanize1](/flows/humanize1) · [flame_chase](/flows/flame-chase) · [goal](/flows/goal)
+See also: [humanize1](/flows/humanize1) · [Flame-Chase](/flows/flame-chase) · [goal](/flows/goal)

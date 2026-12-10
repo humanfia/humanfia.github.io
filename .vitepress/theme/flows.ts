@@ -64,8 +64,10 @@ export type Job = 'talk' | 'grind' | 'review' | 'pair' | 'plan' | 'parallel' | '
    ------------------------------------------------------------------------------------------ */
 
 export interface Flow {
-  /** The name the catalogue lists it under. For every flow but `humanize1` it is also what
-   *  `-f` and `$` take; `humanize1` holds three flows, each run as `humanize1:<phase>`. */
+  /** The name the catalogue lists it under. For every flow but `humanize1` and `Flame-Chase` it
+   *  is also what `-f` and `$` take; `humanize1` holds three flows, each run as
+   *  `humanize1:<phase>`, and `Flame-Chase` is a family, run as `flame_chase` or as one of the
+   *  `flame_chasoid:<variant>` flows its page's chapters name. */
   name: string
   /** The flows a module of several holds, each run as `<name>:<phase>`. */
   phases?: string[]
@@ -75,6 +77,11 @@ export interface Flow {
   /** The flowverse module it is released in, which is where its versions, repository and
    *  licence are read from at build time. Absent for `chat` alone, which is in humanize. */
   module?: string
+  /** Other flowverse modules this entry's page tells as well, chapter by chapter, so neither
+   *  the catalogue nor the dynamic route (`flows/[slug].paths.mts`) gives them a tile or a page
+   *  of their own. Flame-Chase is the one: `flame_chase` is its module, and `flame_chasoid`,
+   *  which releases its variants, is told in the chapters under it. */
+  also?: string[]
   /** The page under /flows/. Every flow has one of its own. */
   link: string
   /** The roles `-a` fills, as it names them. */
@@ -161,60 +168,26 @@ export const FLOWS: Flow[] = [
     kind: 'solo',
     scene: 'goal',
   },
+  // The whole flame family is one entry and one page. `flame_chase` and the five flows
+  // `flame_chasoid` releases on top of it -- on a clock, with a cleaner behind one agent or
+  // between the two, in parallel lanes with or without pull requests -- are all the same chase
+  // told differently, so the catalogue lists the chase once and its page tells the variants in
+  // chapters (`flows/flame-chase.md`). Their old pages redirect to those chapters
+  // (`public/flows/*.html`); their scenes stay below, played in the chapters.
   {
-    name: 'flame_chase',
+    name: 'Flame-Chase',
     slug: 'flame-chase',
     module: 'flame_chase',
+    also: ['flame_chasoid'],
     link: '/flows/flame-chase',
     roles: 'first_chaser · second_chaser',
-    said: 'Two agents take turns on the same task, each in a fresh session, passing only the tree.',
-    ends: 'a turn that fails',
+    said: 'Two agents take turns on the same task, each in a fresh session, passing only the tree; and its variants, on a clock, with a cleaner, in parallel lanes.',
+    ends: 'a turn that fails; each variant says its own',
     keeps: 'whose turn is next',
-    jobs: ['pair'],
+    jobs: ['pair', 'grind', 'score', 'parallel'],
     kind: 'relay',
     scene: 'flame_chase',
     featured: 1,
-  },
-  {
-    name: 'flame_chasoid:fixed_interrupt',
-    slug: 'fixed-interrupt-flame-chase',
-    module: 'flame_chasoid',
-    link: '/flows/fixed-interrupt-flame-chase',
-    roles: 'first_chaser · second_chaser',
-    said: 'flame_chase on a clock: a trusted evaluator hands the tree over after every k accepted experiments, and one blind review picks the winner.',
-    ends: 'the wall clock, after one final review',
-    keeps: '',
-    jobs: ['pair', 'score'],
-    kind: 'relay',
-    scene: 'fixed_interrupt_flame_chase',
-  },
-  {
-    name: 'flame_chasoid:agent_cleanup_ralph_loop',
-    slug: 'ralph-loop-agent-cleanup',
-    module: 'flame_chasoid',
-    link: '/flows/ralph-loop-agent-cleanup',
-    roles: 'agent · cleaner',
-    said: 'ralph_loop, plus a cleaner that distills the tree into one commit every few turns.',
-    ends: '3 turns in a row that come to nothing',
-    keeps: 'the turn count and the epochs',
-    jobs: ['grind'],
-    kind: 'tidy',
-    scene: 'ralph_loop_agent_cleanup',
-    featured: 4,
-  },
-  {
-    name: 'flame_chasoid:agent_cleanup_flame_chase',
-    slug: 'flame-chase-agent-cleanup',
-    module: 'flame_chasoid',
-    link: '/flows/flame-chase-agent-cleanup',
-    roles: 'first_chaser · second_chaser · cleaner',
-    said: 'flame_chase, with the same cleaner working between the two chasers.',
-    ends: '3 turns in a row that come to nothing',
-    keeps: 'the turn count and the epochs',
-    jobs: ['pair'],
-    kind: 'tidy',
-    scene: 'flame_chase_agent_cleanup',
-    featured: 5,
   },
   {
     name: 'rlar',
@@ -243,33 +216,6 @@ export const FLOWS: Flow[] = [
     kind: 'checked',
     scene: 'humanize1-rlcr',
     featured: 2,
-  },
-  {
-    name: 'flame_chasoid:parallel',
-    slug: 'parallel-flame-chase',
-    module: 'flame_chasoid',
-    link: '/flows/parallel-flame-chase',
-    roles: 'coordinator · six lane actors',
-    said: 'A coordinator plans three lanes once; lane 1 writes your tree, lanes 2 and 3 work on copies.',
-    ends: 'nothing but the budget, or you',
-    keeps: 'the plan, the copies, the reports, whose turn each lane is on',
-    jobs: ['parallel'],
-    kind: 'lanes',
-    scene: 'parallel_flame_chase',
-  },
-  {
-    name: 'flame_chasoid:parallel_git_pr',
-    slug: 'parallel-flame-chase-git-pr',
-    module: 'flame_chasoid',
-    link: '/flows/parallel-flame-chase-git-pr',
-    roles: 'orchestrator · six lane actors',
-    said: 'Three lanes, each with a clone and pull requests; main moves only for a measured improvement.',
-    ends: 'nothing but the budget, or you',
-    keeps: 'the central repository, the receipts, the reports',
-    jobs: ['parallel', 'score'],
-    kind: 'lanes',
-    scene: 'parallel_flame_chase_git_pr',
-    featured: 3,
   },
 ]
 

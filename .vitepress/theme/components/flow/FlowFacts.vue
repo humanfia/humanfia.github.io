@@ -6,30 +6,41 @@
 // on the next build without anybody editing a page.
 //
 // <FlowFacts flow="rlar" /> on a hand-written page, by its name in FLOWS; a page generated from
-// the flowverse passes `module` instead, since it has no entry there.
+// the flowverse passes `module` instead, since it has no entry there. A chapter of a page that
+// tells several flows -- Flame-Chase's, whose variants `flame_chasoid` releases -- passes the
+// module and `run`, the one flow in it the chapter is about, as `-f` takes it:
+// <FlowFacts module="flame_chasoid" run="flame_chasoid:parallel" />.
 import { computed } from 'vue'
 
 import { data } from '../../flowverse.data.mts'
-import { FLOWS } from '../../flows'
+import { FLOWS, SCENES } from '../../flows'
 
-const props = defineProps<{ flow?: string; module?: string }>()
+const props = defineProps<{ flow?: string; module?: string; run?: string }>()
 
 const entry = computed(() => FLOWS.find((one) => one.name === props.flow))
 const moduleName = computed(() => props.module ?? entry.value?.module)
 const shipped = computed(() => data.modules.find((one) => one.name === moduleName.value))
 const builtin = computed(() => !!entry.value && !entry.value.module)
 
-/** The other flows the same install brings. */
-const siblings = computed(() =>
-  moduleName.value ? FLOWS.filter((one) => one.module === moduleName.value && one.name !== props.flow).map((one) => one.name) : [],
-)
+/** The other flows the same install brings. A module told in chapters has no entry of its own
+ *  per flow, so for a `run` they are read off the scenes drawn of its flows instead. */
+const siblings = computed(() => {
+  const name = moduleName.value
+  if (!name) return []
+  if (props.run) {
+    const of = Object.values(SCENES).map((scene) => scene.of)
+    return [...new Set(of.filter((one) => one.startsWith(`${name}:`) && one !== props.run))]
+  }
+  return FLOWS.filter((one) => one.module === name && one.name !== props.flow).map((one) => one.name)
+})
 
 /** The line that runs a release straight from its repository, installing nothing: the ref the
  *  manifest pins, and the flow inside it. */
 const direct = computed(() => {
   const m = shipped.value
   if (!m) return ''
-  const name = entry.value?.phases ? `${entry.value.name}:${entry.value.phases.at(-1)}` : (entry.value?.name ?? m.name)
+  const name =
+    props.run ?? (entry.value?.phases ? `${entry.value.name}:${entry.value.phases.at(-1)}` : (entry.value?.name ?? m.name))
   const phase = name.includes(':') ? `:${name.split(':').slice(1).join(':')}` : ''
   return `git+https://github.com/${m.latest.repo}@${m.latest.ref || m.latest.commit}#${m.latest.subdir}${phase}`
 })

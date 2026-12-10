@@ -216,6 +216,6 @@ hours, and MLEvolve 65.3% in 12. Every HMA pairing uses six.
 
 The whole suite reruns from the repository: the baselines, HMA, and the cap and starting-order
 ablations. To use the same alternation on your own work, run it as a flow:
-[fixed-interrupt flame chase](/flows/fixed-interrupt-flame-chase).
+[Fixed-interrupt Flame-Chase](/flows/flame-chase#fixed-interrupt).
 
 [humanfia/hma](https://github.com/humanfia/hma) · [HMA](/flows/hma)

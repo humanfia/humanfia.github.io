@@ -58,7 +58,8 @@ export function adapt(markdown: string, repo: string, commit: string, dir = ''):
 
 export default {
   async paths() {
-    const written = new Set(FLOWS.map((one) => one.module).filter(Boolean))
+    // A module told on a written page -- its own, or a chapter of another's (`also`) -- gets none built.
+    const written = new Set(FLOWS.flatMap((one) => [one.module, ...(one.also ?? [])]).filter(Boolean))
     // A project built as a flow has a hand-written page at its slug (`flows/hoa.md`, ...), and two
     // pages cannot share a path: a module slugged the same way is left to that page.
     const projects = new Set(PROJECT_FLOWS.map((one) => one.slug))
