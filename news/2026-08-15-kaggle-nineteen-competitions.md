@@ -201,4 +201,4 @@ alone.
 
 [The audit](https://github.com/agentkaggle/kaggle-results-audit) ·
 [the live leaderboard](https://agentkaggle.github.io/leaderboard/) ·
-[HMA](/hma/)
+[HMA](/flows/hma)

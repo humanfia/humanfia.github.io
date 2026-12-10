@@ -96,12 +96,12 @@ loop, with no component anywhere in it that knows Lean specifically.
   <rect class="accent" x="-6" y="-6" width="12" height="12" data-step="3" data-travel="#le2-hma" data-loop />
 </AnimatedDiagram>
 
-The loop is the same one that runs [kernel work](/kda/) and
-[Kaggle competitions](/hma/).
+The loop is the same one that runs [kernel work](/flows/kda) and
+[Kaggle competitions](/flows/hma).
 
 > A specialist should beat a generalist on the specialist's benchmark. That it does so by so
 > little is the interesting number.
 
 That is why we thought the gap was closable.
 
-[HOA](/hoa/) · [the flows](https://github.com/humanfia/flowverse)
+[HOA](/flows/hoa) · [the flows](https://github.com/humanfia/flowverse)

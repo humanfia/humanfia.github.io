@@ -6,7 +6,8 @@ aside: false
 
 # Flows
 
-Loops around coding agents, each one run by [Humanize](/humanize/).
+Loops around coding agents, each one run by [Humanize](/humanize/), and under them the
+[projects built as flows](#projects): HOA, KDA, HMA and QDA.
 
 <FlowsHero />
 

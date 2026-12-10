@@ -7,7 +7,7 @@
 // from its README, at the commit its newest release pins, under the facts strip every flow page
 // has. Writing a page for it by hand -- and listing it in `theme/flows.ts` -- replaces this.
 import { loadFlowverse, slugOf } from '../.vitepress/flowverse.mts'
-import { FLOWS } from '../.vitepress/theme/flows'
+import { FLOWS, PROJECT_FLOWS } from '../.vitepress/theme/flows'
 
 /** A README is written for GitHub, and this puts it on a page of ours: its own title goes
  *  (ours replaces it, with the flow's name as hmz calls it), as do its badges and its table of
@@ -59,9 +59,12 @@ export function adapt(markdown: string, repo: string, commit: string, dir = ''):
 export default {
   async paths() {
     const written = new Set(FLOWS.map((one) => one.module).filter(Boolean))
+    // A project built as a flow has a hand-written page at its slug (`flows/hoa.md`, ...), and two
+    // pages cannot share a path: a module slugged the same way is left to that page.
+    const projects = new Set(PROJECT_FLOWS.map((one) => one.slug))
     const read = await loadFlowverse()
     return read.modules
-      .filter((module) => !written.has(module.name))
+      .filter((module) => !written.has(module.name) && !projects.has(slugOf(module.name)))
       .map((module) => ({
         params: { slug: slugOf(module.name), name: module.name },
         content: [

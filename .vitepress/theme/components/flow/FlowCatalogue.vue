@@ -11,16 +11,22 @@
 // the catalogue is the flowverse's, and this site only adds the pictures, so those tiles keep
 // an empty frame where a picture will go.
 //
+// Under the flows come the projects built as flows -- HOA, KDA, HMA, QDA (PROJECT_FLOWS in
+// `theme/flows.ts`) -- as their own row of the same tiles, headed by the last of KINDS. A
+// project has no scene to play, so its frame holds its name, set large, and its tile names what
+// the letters stand for above its one line.
+//
 // This is not the blog's mosaic (../Mosaic.vue): a mosaic's sizes say which tile matters most,
 // and a gallery of pictures wants them even, so the grid is its own.
 import { withBase } from 'vitepress'
 import { ref } from 'vue'
 
 import { data } from '../../flowverse.data.mts'
-import { FLOWS, KINDS } from '../../flows'
+import { FLOWS, KINDS, PROJECT_FLOWS } from '../../flows'
 import FlowThumb from './FlowThumb.vue'
 
 const written = new Set(FLOWS.map((one) => one.module).filter(Boolean))
+const projectSlugs = new Set(PROJECT_FLOWS.map((one) => one.slug))
 const kindOf = (id: string) => KINDS.findIndex((kind) => kind.id === id)
 
 /** Every tile, the flows drawn here first and the flowverse's others after. */
@@ -34,7 +40,7 @@ const tiles = [
       scene: one.scene as string | undefined,
     })),
   ...data.modules
-    .filter((one) => !written.has(one.name))
+    .filter((one) => !written.has(one.name) && !projectSlugs.has(one.slug))
     .map((one) => ({
       url: withBase(`/flows/${one.slug}`),
       name: one.name,
@@ -42,6 +48,10 @@ const tiles = [
       scene: undefined,
     })),
 ]
+
+/** The projects built as flows, and what heads them. */
+const projectKind = KINDS.find((kind) => kind.id === 'project')!
+const projects = PROJECT_FLOWS.map((one) => ({ url: withBase(one.link), name: one.name, full: one.full, said: one.said }))
 
 const thumbs = ref<Record<string, InstanceType<typeof FlowThumb> | null>>({})
 </script>
@@ -73,10 +83,62 @@ const thumbs = ref<Record<string, InstanceType<typeof FlowThumb> | null>>({})
         </a>
       </li>
     </ul>
+
+    <h2 id="projects" class="kind-head">{{ projectKind.said }}</h2>
+    <p class="kind-how">{{ projectKind.how }}</p>
+    <ul class="gallery projects">
+      <li v-for="tile in projects" :key="tile.url">
+        <a class="tile" :href="tile.url">
+          <div class="pic mark" aria-hidden="true">{{ tile.name }}</div>
+          <h3>{{ tile.name }}</h3>
+          <p class="full">{{ tile.full }}</p>
+          <p>{{ tile.said }}</p>
+        </a>
+      </li>
+    </ul>
   </div>
 </template>
 
 <style scoped>
+/* The projects' row is headed like a section of the page, with the kind's one line under it. */
+.kind-head {
+  margin: 56px 0 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.kind-how {
+  margin: 6px 0 0;
+  color: var(--vp-c-text-2);
+}
+
+.gallery.projects {
+  margin-top: 20px;
+}
+
+/* A project's frame: no scene, so its name, large, on the same card ground the pictures sit on. */
+.pic.mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--vp-font-family-mono);
+  font-size: 56px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--vp-c-text-1);
+}
+
+.tile:hover .pic.mark {
+  color: var(--flow-mark);
+}
+
+/* What the letters stand for, between the name and its line. */
+.tile p.full {
+  padding-bottom: 0;
+  color: var(--vp-c-text-1);
+  font-weight: 600;
+}
+
 /* As many even columns as fit at about 300px each, down to one on a phone. */
 .gallery {
   display: grid;
