@@ -22,7 +22,10 @@
    How the catalogue is sorted: by how the agents in a flow work together.
    ------------------------------------------------------------------------------------------ */
 
-export type Kind = 'talk' | 'solo' | 'relay' | 'tidy' | 'checked' | 'lanes'
+// `project` is the last kind and holds no entry of FLOWS: a whole project built as a flow (HOA,
+// KDA, HMA, QDA) is a page of its own rather than one loop with roles, a budget and a scene, so it
+// is listed in PROJECT_FLOWS at the end of this file, and the catalogue draws those after the rest.
+export type Kind = 'talk' | 'solo' | 'relay' | 'tidy' | 'checked' | 'lanes' | 'project'
 
 export interface KindInfo {
   id: Kind
@@ -47,6 +50,7 @@ export const KINDS: KindInfo[] = [
     how: 'One agent makes, and a fresh one, which never saw it made, judges it.',
   },
   { id: 'lanes', said: 'Parallel lanes', how: 'Several workspaces, each with agents of its own, at the same time.' },
+  { id: 'project', said: 'Whole projects', how: 'A project built as a flow, and what it has done.' },
 ]
 
 /* ------------------------------------------------------------------------------------------
@@ -941,3 +945,67 @@ export const SCENES: Record<string, Scene> = {
       'No reviewer: two lanes measure a pull request with pfc evaluate, and only the best receipt that beats main is merged. The repository refuses any main that is not the tree that was measured.',
   },
 }
+
+/* ------------------------------------------------------------------------------------------
+   The projects built as flows.
+
+   HOA, KDA, HMA and QDA are each a whole project -- a repository, a team, a record of results --
+   whose agents run as a flow, so their pages live in the flow catalogue, at /flows/<slug>, beside
+   the flows themselves, and /flows/ shows a card for each. They are not entries of FLOWS: a
+   project has no single set of roles, no budget and no scene to play, and its page is drawn by its
+   own components (`components/projects/<slug>/`) or written by hand (`flows/qda.md`) rather than
+   by <FlowPlayer>. So each card says only what the project is called, what the letters stand
+   for, and one line of what it does, taken from the project's own page or README.
+
+   A project's slug is also kept off the flowverse's generated pages (`flows/[slug].paths.mts`),
+   so a flowverse module that happened to share one could not take a project's page from it.
+   ------------------------------------------------------------------------------------------ */
+
+export interface ProjectFlow {
+  /** The project's short name, as the catalogue and its page title set it. */
+  name: string
+  /** What the letters stand for. */
+  full: string
+  /** Its page is /flows/<slug>, which /<slug>/ and /projects/<slug>.html redirect to. */
+  slug: string
+  link: string
+  /** One line: what it does. */
+  said: string
+  /** Where its code is. */
+  repo: string
+}
+
+export const PROJECT_FLOWS: ProjectFlow[] = [
+  {
+    name: 'HOA',
+    full: 'Humanfia Olympiad Agents',
+    slug: 'hoa',
+    link: '/flows/hoa',
+    said: 'Olympiad and research mathematics solved by agents, with each proof checked by the Lean 4 kernel.',
+    repo: 'https://github.com/humanfia/hoa',
+  },
+  {
+    name: 'KDA',
+    full: 'Kernel Design Agents',
+    slug: 'kda',
+    link: '/flows/kda',
+    said: 'Agents write and tune GPU kernels on real hardware, and check that each speedup keeps the output correct.',
+    repo: 'https://github.com/NVlabs/kda',
+  },
+  {
+    name: 'HMA',
+    full: 'Humanize MLE Agents',
+    slug: 'hma',
+    link: '/flows/hma',
+    said: 'Two native coding agents take turns over one machine-learning workspace, each starting fresh.',
+    repo: 'https://github.com/humanfia/hma',
+  },
+  {
+    name: 'QDA',
+    full: 'Quantization Design Agents',
+    slug: 'qda',
+    link: '/flows/qda',
+    said: 'A coding agent designs the quantization recipe for each LLM and precision.',
+    repo: 'https://github.com/humanfia/qda',
+  },
+]

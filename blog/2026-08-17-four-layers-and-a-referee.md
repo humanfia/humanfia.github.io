@@ -98,7 +98,7 @@ we recommended Claude as builder and Codex as reviewer.
 ## Beyond general software: Kernel Design Agents
 
 The same workflow architecture can be specialised for high-value domains.
-[KDA](/kda/), Kernel Design Agents, applies iterative generation, benchmarking, review
+[KDA](/flows/kda), Kernel Design Agents, applies iterative generation, benchmarking, review
 and refinement to produce optimised kernels at scale.
 
 This is where agent workflows become more than coding assistance. They become repeatable
@@ -254,8 +254,8 @@ and every flow the [flowverse](https://github.com/humanfia/flowverse) lists. The
 already uses are kept alongside ours, so that a comparison is a flag rather than a
 reimplementation.
 
-**Applications.** [HOA](/hoa/) for olympiad mathematics, [KDA](/kda/) for GPU
-kernels and [HMA](/hma/) for machine-learning engineering. Each was chosen because the
+**Applications.** [HOA](/flows/hoa) for olympiad mathematics, [KDA](/flows/kda) for GPU
+kernels and [HMA](/flows/hma) for machine-learning engineering. Each was chosen because the
 scoreboard belongs to somebody else.
 
 ## Why the benchmark is a layer and not a report

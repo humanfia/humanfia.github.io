@@ -15,8 +15,9 @@ pnpm dev      # local preview
 pnpm build    # build into .vitepress/dist
 ```
 
-Pages are Markdown: `index.md`, a directory per project (`hoa/`, `hma/`, `kda/`),
-`flows/`, `about/`, and one file per post in `news/` or `blog/`. Files in `public/` are
+Pages are Markdown: `index.md`, `flows/` (every flow, and the projects built as flows:
+`flows/hoa.md`, `flows/kda.md`, `flows/hma.md`, `flows/qda.md`), `about/`, and one file per
+post in `news/` or `blog/`. Files in `public/` are
 published as they are. The Humanize page is not here: it is the front page of Humanize's own
 documentation, in [humanfia/humanize](https://github.com/humanfia/humanize) (`docs/`).
 
@@ -25,11 +26,11 @@ The figures in the Flow Science post on the blog are drawn by
 kit does not have yet, and the data it plots, read off the charts in our talk slides
 (`deck-data.json`, described in `figures.ts`).
 
-The HMA page (`hma/index.md`) is one full-width component,
+The HMA page (`flows/hma.md`) is one full-width component,
 `.vitepress/theme/components/projects/hma/`; its numbers live in `data.ts` there, each with its
 source.
 
-The KDA page (`kda/index.md`) is drawn by its own components,
+The KDA page (`flows/kda.md`) is drawn by its own components,
 `.vitepress/theme/components/projects/kda/`; its numbers live in the page's frontmatter, each
 block naming the write-up it comes from.
 
@@ -65,10 +66,13 @@ the post layout and every component in the kit.
 
 ### Project sites
 
-Every project is at `humanfia.ai/<project>/`: one page, or one site, per project.
+Every project has one page, or one site.
 
-- A project **without documentation** is a page here: `hoa/index.md` is
-  [humanfia.ai/hoa/](https://humanfia.ai/hoa/).
+- A project **built as a flow** (HOA, KDA, HMA, QDA) is a page in the flow catalogue:
+  `flows/hoa.md` is [humanfia.ai/flows/hoa](https://humanfia.ai/flows/hoa), and its card on
+  /flows/ comes from `PROJECT_FLOWS` in `.vitepress/theme/flows.ts`. Their old addresses,
+  `/hoa/`, `/kda/`, `/hma/` and `/projects/<project>.html`, are redirects in `public/`.
+- Any other project **without documentation** is a page here, at `humanfia.ai/<project>/`.
 - A project **with documentation** keeps it in its own repository and publishes it with GitHub
   Pages. Because this repository is the organisation's Pages site (`humanfia.github.io`) and
   `public/CNAME` gives it the domain, GitHub serves that build at `humanfia.ai/<repository>/`.
