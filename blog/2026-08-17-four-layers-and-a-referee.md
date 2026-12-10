@@ -248,7 +248,7 @@ timeline. The command line, the terminal interface, the daemon that keeps runs a
 terminal closes, and the Python SDK are all ways into that one runtime, not copies of it. Its
 documentation is at [humanfia.ai/humanize](/humanize/).
 
-**Flows.** [The flows](/flows/): [RLAR](/flows/rlar), [Flame Chase](/flows/flame-chase),
+**Flows.** [The flows](/flows/): [RLAR](/flows/rlar), [Flame-Chase](/flows/flame-chase),
 [Ralph loop](/flows/ralph-loop) and the other loops built in, [humanize1](/flows/humanize1),
 and every flow the [flowverse](https://github.com/humanfia/flowverse) lists. The loops everyone
 already uses are kept alongside ours, so that a comparison is a flag rather than a

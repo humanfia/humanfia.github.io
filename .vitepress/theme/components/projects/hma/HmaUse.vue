@@ -19,10 +19,10 @@ import { vReveal } from '../../../home/motion'
           <h3>The paper's experiment code</h3>
           <p>Baselines, HMA, ablations and external comparisons, with scripts for the tables and figures.</p>
         </a>
-        <a class="hma-plate ink" href="/flows/fixed-interrupt-flame-chase" v-reveal="100">
+        <a class="hma-plate ink" href="/flows/flame-chase#fixed-interrupt" v-reveal="100">
           <p class="hma-mini">Use · a Humanize flow</p>
-          <h3><code>flame_chasoid:fixed_interrupt</code></h3>
-          <p>The same method as a <span class="u">Humanize</span> flow. It plays below.</p>
+          <h3>Fixed-interrupt Flame-Chase</h3>
+          <p>The same method as a <span class="u">Humanize</span> flow, <code>flame_chasoid:fixed_interrupt</code>. It plays below.</p>
         </a>
       </div>
       <p class="hma-fine">

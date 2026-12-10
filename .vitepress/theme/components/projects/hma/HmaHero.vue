@@ -66,7 +66,7 @@ const name = (id: string) => {
         </p>
         <div class="hma-actions">
           <a class="hma-btn primary" href="https://github.com/humanfia/hma" target="_blank" rel="noreferrer">humanfia/hma ↗</a>
-          <a class="hma-btn" href="/flows/fixed-interrupt-flame-chase">Run it as a flow</a>
+          <a class="hma-btn" href="/flows/flame-chase#fixed-interrupt">Run it as a flow</a>
           <a class="hma-btn" href="/news/2026-10-05-hma-mle-bench">The write-up</a>
         </div>
       </div>

@@ -21,7 +21,7 @@ const AXES = [
     name: 'Invocation ratio',
     values: '1 : 1 alternation · 2 : 1 · interrupt only at accepted experiments',
     seen: 'The fixed-interrupt Flame Chase flow switches at accepted-experiment boundaries.',
-    href: '/flows/fixed-interrupt-flame-chase',
+    href: '/flows/flame-chase#fixed-interrupt',
   },
   {
     name: 'Parallel pattern',
