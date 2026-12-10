@@ -45,8 +45,14 @@ export interface Release {
 
 /** A flow module: one directory under `flows/` in the flowverse, and every version of it. */
 export interface Module {
-  /** What hmz calls it: `rlar`, or `alice/kernel` for somebody else's. */
+  /** What hmz calls it: `rlar`, or `alice/kernel` for somebody else's. This is an id, typed to
+   *  install and run it, so the site sets it as code and never as the flow's name. */
   name: string
+  /** What the flow calls itself: the top-level `name` in the `hmz.toml` of the newest release,
+   *  at the commit it pins (`RLAR`, `Ralph loop`), with TITLES laid over it. A page or tile made
+   *  for a module nobody drew here is titled with this. Empty where the release has no `hmz.toml`
+   *  or it names nothing, and in a snapshot taken before this was read; then the id stands in. */
+  title: string
   /** Whose it is: null for Humanfia's own, listed by name alone. */
   owner: string | null
   /** Newest first, by SemVer. */
@@ -108,6 +114,22 @@ export function manifest(text: string): Release {
   }
 }
 
+/** The name of a flow as its `hmz.toml` says it: the top-level `name`, the one before the first
+ *  table (each `[entries.<id>]` has a `name` of its own, for that entry). A TOML parser would be
+ *  the general answer, but the manifest is flat at its top and only this one string is wanted, so a
+ *  line is read instead of adding a dependency to the build for it. A value that is not a plain
+ *  basic string is left unread, and the id stands in for it. */
+export function tomlName(text: string): string {
+  const top = text.replace(/\r/g, '').split(/^\s*\[/m, 1)[0]
+  const m = /^\s*name\s*=\s*"((?:[^"\\]|\\.)*)"\s*(?:#.*)?$/m.exec(top)
+  return m ? m[1].replace(/\\(["\\])/g, '$1') : ''
+}
+
+/** Where a manifest's own name is not the one the site uses, ours wins: `humanize1` still calls
+ *  itself `humanize1`, an id, where its flows are called RLCR everywhere a reader sees them. When
+ *  the manifest is renamed this entry says nothing new and can go. */
+const TITLES: Record<string, string> = { humanize1: 'RLCR' }
+
 /** SemVer order, newest first. Pre-releases sort under their release, as SemVer says. */
 export function bySemver(a: string, b: string): number {
   const parse = (v: string) => {
@@ -166,12 +188,17 @@ async function readNetwork(): Promise<Flowverse> {
     return { markdown: await raw(repo, commit, 'README.md').catch(() => ''), dir: '' }
   }
 
+  const tomlOf = ({ repo, commit, subdir }: Release) =>
+    raw(repo, commit, subdir ? `${subdir}/hmz.toml` : 'hmz.toml')
+      .then(tomlName)
+      .catch(() => '')
+
   const modules = await Promise.all(
     [...found].map(async ([name, { owner, files }]): Promise<Module> => {
       const releases = await Promise.all(files.map(async (path) => manifest(await raw(FLOWVERSE, BRANCH, path))))
       releases.sort((a, b) => bySemver(a.version, b.version))
       const latest = releases[0]
-      const [meta, readme] = await Promise.all([
+      const [meta, readme, title] = await Promise.all([
         get(`https://api.github.com/repos/${latest.repo}`, true).then(
           (r) => r.json() as Promise<{ html_url: string; description: string | null; stargazers_count: number; pushed_at: string }>,
         ),
@@ -179,9 +206,11 @@ async function readNetwork(): Promise<Flowverse> {
         // whatever is on main this afternoon. The flow's own, beside it, where a repository holds
         // several flows (humanfia/flows); else the repository's.
         readmeOf(latest),
+        tomlOf(latest),
       ])
       return {
         name,
+        title,
         owner,
         versions: releases.map((r) => r.version),
         latest,
@@ -208,6 +237,12 @@ function readSnapshot(): Flowverse {
   return { ...saved, from: 'snapshot' }
 }
 
+/** TITLES laid over what was read, wherever it was read from, so the snapshot keeps what the
+ *  manifests said and the override lives in one place. */
+function named(read: Flowverse): Flowverse {
+  return { ...read, modules: read.modules.map((one) => ({ ...one, title: TITLES[one.name] ?? one.title ?? '' })) }
+}
+
 /**
  * The flowverse, read once per build however many places ask: the dynamic route (for the pages
  * nobody wrote) and the data loader (for the tiles) are bundled apart, but run in one process,
@@ -216,12 +251,12 @@ function readSnapshot(): Flowverse {
 export function loadFlowverse(): Promise<Flowverse> {
   const shared = globalThis as { __flowverse?: Promise<Flowverse> }
   shared.__flowverse ??= (async () => {
-    if (process.env.FLOWVERSE === 'offline') return readSnapshot()
+    if (process.env.FLOWVERSE === 'offline') return named(readSnapshot())
     try {
-      return await readNetwork()
+      return named(await readNetwork())
     } catch (cause) {
       console.warn(`flowverse: ${(cause as Error).message}; building from the committed snapshot instead`)
-      return readSnapshot()
+      return named(readSnapshot())
     }
   })()
   return shared.__flowverse

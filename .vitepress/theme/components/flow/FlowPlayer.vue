@@ -18,11 +18,15 @@
 // has got is worked out from `t` too, from when the line last changed -- and is whole the
 // moment the run is paused, stepped or scrubbed, so a still moment always reads in full. The
 // run as a list stays on the page for a screen reader, out of sight of everyone else.
+//
+// The bar names the flow by its full name (`titleOf`: `Ralph Loop`, `gen-idea`), with the id
+// `-f` takes beside it as code (`ralph_loop`, `humanize1:gen-idea`); the strip of tabs, which
+// only picks between pictures, names each by its full name alone.
 import { gsap } from 'gsap'
 import { useData } from 'vitepress'
 import { computed, nextTick, onMounted, onUnmounted, reactive, ref, watch } from 'vue'
 
-import { SCENES } from '../../flows'
+import { SCENES, titleOf } from '../../flows'
 import { probe } from './probe'
 import FlowScene from './FlowScene.vue'
 import { legible, OUTCOME_SAID, SESSION_SAID } from './grammar'
@@ -241,7 +245,7 @@ const nameOf = (g: TurnG) => g.lane.role.name
 /** What is happening at a moment of the run, in a line. */
 function sayAt(at: number): string {
   const L = layout.value
-  if (at < 0) return `${L.scene.of}: ${L.scene.roles.length === 1 ? 'one lane' : `${L.scene.roles.length} lanes`}.`
+  if (at < 0) return `${titleOf(L.scene.of)}: ${L.scene.roles.length === 1 ? 'one lane' : `${L.scene.roles.length} lanes`}.`
   if (at >= L.firedAt) {
     const end = L.scene.ends[0]
     return `It ends: ${end.said}${end.is === 'budget' ? '' : ` — ${OUTCOME_SAID[end.is]}`}.`
@@ -405,10 +409,11 @@ onUnmounted(() => {
           :aria-pressed="i === at"
           @click="at = i"
         >
-          {{ SCENES[one].of }}
+          {{ titleOf(SCENES[one].of) }}
         </button>
       </div>
-      <code v-else class="only">{{ layout.scene.of }}</code>
+      <span v-else class="only">{{ titleOf(layout.scene.of) }}</span>
+      <code class="id">{{ layout.scene.of }}</code>
       <span class="sim" title="drawn from the flow's code, not recorded from a run">simulated</span>
     </div>
 
@@ -416,7 +421,7 @@ onUnmounted(() => {
       ref="stage"
       class="stage"
       :role="big ? 'group' : 'img'"
-      :aria-label="`A simulated run of ${layout.scene.of}. ${layout.scene.caption}`"
+      :aria-label="`A simulated run of ${titleOf(layout.scene.of)}. ${layout.scene.caption}`"
     >
       <template v-if="big">
         <div class="map" aria-hidden="true" @pointerdown="press" @pointermove="drag" @pointerup="release" @pointercancel="release">
@@ -515,7 +520,6 @@ onUnmounted(() => {
   border-radius: 2px;
   background: transparent;
   color: var(--vp-c-text-2);
-  font-family: var(--vp-font-family-mono);
   font-size: 11.5px;
   cursor: pointer;
   transition: color 0.3s, border-color 0.3s, background 0.3s;
@@ -536,9 +540,17 @@ onUnmounted(() => {
 .only {
   position: relative;
   padding-left: 14px;
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 700;
   color: var(--vp-c-text-1);
+}
+
+/* The id of the flow on show, as code: quieter than its name, since it is there to be copied. */
+.id {
+  padding: 0;
+  background: none;
+  font-size: 11.5px;
+  color: var(--vp-c-text-2);
 }
 
 /* The flow's name is marked with the poster's accent square, the one solid colour in the bar. */

@@ -268,8 +268,8 @@ produced kernels like this on the way to KDA². Six gates now stop them before r
 <KdaCoda command="git clone --recurse-submodules https://github.com/NVlabs/kda.git">
 <template #why>
 
-KDA runs on our flows: its first runs used RLCR Flow, now the [`humanize1`](/flows/humanize1)
-flow, and KDA² runs on [Humanize](/humanize/) flows. Results come from outside
+KDA runs on our flows: its first runs used RLCR Flow, then a Claude Code plugin, now the
+[RLCR](/flows/rlcr) flow, and KDA² runs on [Humanize](/humanize/) flows. Results come from outside
 benchmarks and from pull requests that upstream maintainers merged.
 
 </template>

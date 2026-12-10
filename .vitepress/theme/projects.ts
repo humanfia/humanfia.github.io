@@ -16,6 +16,9 @@
 // "RLCR Flow" is not Humanize. It is PolyArch/humanize, the Claude Code plugin Humanize grew
 // out of, written and led by Sihao Liu; the Humanize lead never committed to it. Its posts are
 // credited to it and to nothing it does not depend on, which is nothing in this organisation.
+// It lives on as the RLCR flow (/flows/rlcr), released in the flowverse as `humanize1`, the key
+// it keeps here; its name is the flow's, as everywhere else on the site, and its news tag stays
+// "RLCR Flow", which is what the posts that carry it were published under.
 //
 // Leads are GitHub logins, the roster's key; people.ts turns them into the names a byline uses.
 import { PEOPLE } from './people'
@@ -32,7 +35,7 @@ export interface Project {
 
 export const PROJECTS: Record<string, Project> = {
   humanize: { name: 'Humanize', tags: ['Humanize'], leads: ['futrime'], coLeads: [], dependsOn: [] },
-  humanize1: { name: 'RLCR Flow', tags: ['RLCR Flow'], leads: ['SihaoLiu'], coLeads: [], dependsOn: [] },
+  humanize1: { name: 'RLCR', tags: ['RLCR Flow'], leads: ['SihaoLiu'], coLeads: [], dependsOn: [] },
   hoa: { name: 'HOA', tags: ['HOA'], leads: ['ZhengyangZhang06'], coLeads: [], dependsOn: ['humanize'] },
   kda: { name: 'KDA', tags: ['KDA'], leads: ['DongyunZou'], coLeads: [], dependsOn: ['humanize'] },
   hma: { name: 'HMA', tags: ['HMA'], leads: [], coLeads: ['antoinegg1', 'futrime'], dependsOn: ['humanize'] },

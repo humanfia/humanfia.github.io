@@ -2,7 +2,7 @@
 pageClass: flow-page
 ---
 
-# chat
+# Chat
 
 Talk to one coding agent, with no loop around it: it answers, and what you type back is its
 next turn. It is the flow `hmz` opens on in a new project, and the one that needs no budget, so
@@ -13,4 +13,4 @@ flow, `$chat` brings you back, and `--resume` carries a conversation on where it
 
 <FlowPlayer flow="chat" />
 
-See also: [ralph_loop](/flows/ralph-loop) · [goal](/flows/goal)
+See also: [Ralph Loop](/flows/ralph-loop) · [Goal](/flows/goal)

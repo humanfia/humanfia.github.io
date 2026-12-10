@@ -10,7 +10,7 @@ import { loadFlowverse, slugOf } from '../.vitepress/flowverse.mts'
 import { FLOWS, PROJECT_FLOWS } from '../.vitepress/theme/flows'
 
 /** A README is written for GitHub, and this puts it on a page of ours: its own title goes
- *  (ours replaces it, with the flow's name as hmz calls it), as do its badges and its table of
+ *  (ours replaces it, with the flow's name as its `hmz.toml` gives it), as do its badges and its table of
  *  contents (the page has an outline), and every relative link and image -- inline, with a
  *  title, by reference, or in raw HTML -- is pointed back at the repository, from the directory
  *  the README is in, since none of them exist on this site. A link to docs.humanfia.ai, where the documentation was until it was
@@ -68,8 +68,11 @@ export default {
       .filter((module) => !written.has(module.name) && !projects.has(slugOf(module.name)))
       .map((module) => ({
         params: { slug: slugOf(module.name), name: module.name },
+        // Titled with the flow's own name, from its `hmz.toml` (`RLAR`, not `rlar`); the id it is
+        // installed and run by is in the facts strip under the title, as code. A module whose
+        // manifest names nothing is titled with its id, which is at least what hmz calls it.
         content: [
-          `# ${module.name}`,
+          `# ${module.title || module.name}`,
           '',
           `<FlowFacts module="${module.name}" />`,
           '',

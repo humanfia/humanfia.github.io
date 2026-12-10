@@ -64,15 +64,25 @@ export type Job = 'talk' | 'grind' | 'review' | 'pair' | 'plan' | 'parallel' | '
    ------------------------------------------------------------------------------------------ */
 
 export interface Flow {
-  /** The name the catalogue lists it under. For every flow but `humanize1` and `Flame-Chase` it
-   *  is also what `-f` and `$` take; `humanize1` holds three flows, each run as
-   *  `humanize1:<phase>`, and `Flame-Chase` is a family, run as `flame_chase` or as one of the
-   *  `flame_chasoid:<variant>` flows its page's chapters name. */
+  /** The id hmz knows it by: what `-f` and `$` take, and what an install names. For most flows
+   *  the id is the flow itself; `humanize1` holds three flows, each run as `humanize1:<phase>`,
+   *  and Flame-Chase is a family, run as `flame_chase` or as one of the `flame_chasoid:<variant>`
+   *  flows its page's chapters name. An id is something you type, so the site sets it as code and
+   *  never as a flow's name: the name a reader sees is `title`. */
   name: string
+  /** The flow's full name, which is what the catalogue's tile, its page's title and the player's
+   *  bar call it: `Ralph Loop`, not `ralph_loop`; `RLCR`, not `humanize1`. It is written here
+   *  rather than read from the flow's `hmz.toml` because a hand-written page is ours to name, and
+   *  because a manifest can lag behind (humanize1's still calls itself `humanize1`). Left out, the
+   *  id stands in for it, so an entry added without one still renders -- just not well. */
+  title?: string
   /** The flows a module of several holds, each run as `<name>:<phase>`. */
   phases?: string[]
   /** Its page is /flows/<slug>: the same slug it had in humanize's documentation, which
-   *  redirects there. */
+   *  redirects there -- except where the slug was the id and the id is not the flow's name, as
+   *  `humanize1` was: that page is under the name now (`rlcr`), and `public/flows/` keeps the old
+   *  address sending readers on. The slug is written out, never derived from `name` or `title`,
+   *  so renaming a flow cannot move its page by accident. */
   slug: string
   /** The flowverse module it is released in, which is where its versions, repository and
    *  licence are read from at build time. Absent for `chat` alone, which is in humanize. */
@@ -105,6 +115,7 @@ export interface Flow {
 export const FLOWS: Flow[] = [
   {
     name: 'chat',
+    title: 'Chat',
     slug: 'chat',
     link: '/flows/chat',
     roles: 'assistant',
@@ -118,6 +129,7 @@ export const FLOWS: Flow[] = [
   },
   {
     name: 'ralph_loop',
+    title: 'Ralph Loop',
     slug: 'ralph-loop',
     module: 'ralph_loop',
     link: '/flows/ralph-loop',
@@ -131,6 +143,7 @@ export const FLOWS: Flow[] = [
   },
   {
     name: 'stateful_ralph',
+    title: 'Stateful Ralph Loop',
     slug: 'stateful-ralph',
     module: 'stateful_ralph',
     link: '/flows/stateful-ralph',
@@ -144,6 +157,7 @@ export const FLOWS: Flow[] = [
   },
   {
     name: 'continue_loop',
+    title: 'Continue Loop',
     slug: 'continue-loop',
     module: 'continue_loop',
     link: '/flows/continue-loop',
@@ -157,6 +171,7 @@ export const FLOWS: Flow[] = [
   },
   {
     name: 'goal',
+    title: 'Goal',
     slug: 'goal',
     module: 'goal',
     link: '/flows/goal',
@@ -175,7 +190,8 @@ export const FLOWS: Flow[] = [
   // chapters (`flows/flame-chase.md`). Their old pages redirect to those chapters
   // (`public/flows/*.html`); their scenes stay below, played in the chapters.
   {
-    name: 'Flame-Chase',
+    name: 'flame_chase',
+    title: 'Flame-Chase',
     slug: 'flame-chase',
     module: 'flame_chase',
     also: ['flame_chasoid'],
@@ -191,6 +207,7 @@ export const FLOWS: Flow[] = [
   },
   {
     name: 'rlar',
+    title: 'RLAR',
     slug: 'rlar',
     module: 'rlar',
     link: '/flows/rlar',
@@ -204,14 +221,15 @@ export const FLOWS: Flow[] = [
   },
   {
     name: 'humanize1',
+    title: 'RLCR',
     phases: ['gen-idea', 'gen-plan', 'rlcr'],
-    slug: 'humanize1',
+    slug: 'rlcr',
     module: 'humanize1',
-    link: '/flows/humanize1',
+    link: '/flows/rlcr',
     roles: 'drafter · planner, analyst · builder, reviewer',
     said: 'PolyArch/humanize as three flows: an idea, a plan both sides agreed on, and a build under review.',
-    ends: 'each phase on its own; rlcr when the reviewer finds nothing left, or after max rounds',
-    keeps: 'rlcr only: its loop and round',
+    ends: 'each phase on its own; RLCR when the reviewer finds nothing left, or after max rounds',
+    keeps: 'RLCR only: its loop and round',
     jobs: ['review', 'plan'],
     kind: 'checked',
     scene: 'humanize1-rlcr',
@@ -295,6 +313,10 @@ export interface Turn {
 export interface Scene {
   /** The flow it is of, as `-f` takes it. */
   of: string
+  /** What the player's bar calls it, when that is not the title of the flow `of` names in FLOWS:
+   *  a phase of a module of several, such as `humanize1:gen-idea`, which is `gen-idea`. Read it
+   *  through `titleOf`, never directly. */
+  title?: string
   roles: Role[]
   envs?: Env[]
   turns: Turn[]
@@ -449,6 +471,7 @@ export const SCENES: Record<string, Scene> = {
   // that did not write the latest accepted candidate, which here is second_chaser.
   fixed_interrupt_flame_chase: {
     of: 'flame_chasoid:fixed_interrupt',
+    title: 'Fixed-interrupt Flame-Chase',
     beat: 146,
     envs: [
       { id: 'ws', name: 'one shared workspace' },
@@ -490,6 +513,7 @@ export const SCENES: Record<string, Scene> = {
   // checks the tree and makes it one commit.
   ralph_loop_agent_cleanup: {
     of: 'flame_chasoid:agent_cleanup_ralph_loop',
+    title: 'Agent-cleanup Ralph Loop',
     beat: 146,
     envs: [{ id: 'repo', name: 'your repository — its history rewritten every epoch' }],
     roles: [
@@ -538,6 +562,7 @@ export const SCENES: Record<string, Scene> = {
   // A turn that comes to nothing is taken again by the same chaser, not passed to the other.
   flame_chase_agent_cleanup: {
     of: 'flame_chasoid:agent_cleanup_flame_chase',
+    title: 'Agent-cleanup Flame-Chase',
     beat: 146,
     envs: [{ id: 'repo', name: 'your repository — its history rewritten every epoch' }],
     roles: [
@@ -630,6 +655,7 @@ export const SCENES: Record<string, Scene> = {
 
   'humanize1-gen-idea': {
     of: 'humanize1:gen-idea',
+    title: 'gen-idea',
     envs: [{ id: 'repo', name: 'your repository' }],
     roles: [{ id: 'drafter', name: 'drafter', note: 'one session', kind: 'maker', env: 'repo' }],
     turns: [
@@ -653,6 +679,7 @@ export const SCENES: Record<string, Scene> = {
   // The analyst objects once and agrees the second time, each time in a session of its own.
   'humanize1-gen-plan': {
     of: 'humanize1:gen-plan',
+    title: 'gen-plan',
     beat: 146,
     envs: [{ id: 'repo', name: 'your repository' }],
     roles: [
@@ -708,13 +735,14 @@ export const SCENES: Record<string, Scene> = {
       BUDGET,
     ],
     caption:
-      'The side that writes remembers and the side that reads does not — the rule all of humanize1 is built on.',
+      'The side that writes remembers and the side that reads does not — the rule all of RLCR is built on.',
   },
 
   // A round of findings, then a round the reviewer calls COMPLETE, then the code review of the
   // whole change that the loop also has to come through clean.
   'humanize1-rlcr': {
     of: 'humanize1:rlcr',
+    title: 'RLCR',
     beat: 146,
     envs: [{ id: 'repo', name: 'your git repository' }],
     roles: [
@@ -771,6 +799,7 @@ export const SCENES: Record<string, Scene> = {
   // two lanes go on.
   parallel_flame_chase: {
     of: 'flame_chasoid:parallel',
+    title: 'Parallel Flame-Chase',
     depth: 'lanes',
     envs: [
       { id: 'plan', name: 'a planning snapshot' },
@@ -830,6 +859,7 @@ export const SCENES: Record<string, Scene> = {
   // lane hears what was merged and what was refused.
   parallel_flame_chase_git_pr: {
     of: 'flame_chasoid:parallel_git_pr',
+    title: 'Parallel Flame-Chase (Git PR)',
     depth: 'lanes',
     beat: 150,
     envs: [
@@ -955,3 +985,23 @@ export const PROJECT_FLOWS: ProjectFlow[] = [
     repo: 'https://github.com/humanfia/qda',
   },
 ]
+
+/* ------------------------------------------------------------------------------------------
+   Names. A flow is shown by its full name and run by its id, and the two are kept apart here so
+   no component has to know which entries have a title and which scenes are phases.
+   ------------------------------------------------------------------------------------------ */
+
+/** The full name of a flow, given its id as `-f` takes it (`ralph_loop`, `humanize1:rlcr`): the
+ *  title of the entry in FLOWS with that id, or of the scene that plays it, or -- for an id
+ *  nothing here names, such as one only the flowverse knows -- the id itself, since a wrong
+ *  name is worse than an unlovely one. */
+export function titleOf(id: string): string {
+  const flow = FLOWS.find((one) => one.name === id)
+  if (flow?.title) return flow.title
+  const scene = Object.values(SCENES).find((one) => one.of === id)
+  return scene?.title ?? flow?.name ?? id
+}
+
+/** The id a reader types to run a flow, as the site sets it in code: the flow's own, or for a
+ *  module of several the pattern its phases share, `humanize1:<phase>`. */
+export const idOf = (flow: Flow) => (flow.phases ? `${flow.name}:<phase>` : flow.name)

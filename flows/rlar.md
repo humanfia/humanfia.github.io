@@ -2,7 +2,7 @@
 pageClass: flow-page
 ---
 
-# rlar
+# RLAR
 
 RLAR, **R**alph **L**oop with **A**gentic **R**eview, has every round of work reviewed and stops
 when the reviewer agrees it is done. An actor works in one session that remembers; after each
@@ -14,4 +14,4 @@ when "is it done?" should not be answered by the agent that did the work.
 
 <FlowPlayer flow="rlar" />
 
-See also: [humanize1](/flows/humanize1) · [Flame-Chase](/flows/flame-chase) · [goal](/flows/goal)
+See also: [RLCR](/flows/rlcr) · [Flame-Chase](/flows/flame-chase) · [Goal](/flows/goal)

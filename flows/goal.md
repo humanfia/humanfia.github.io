@@ -2,11 +2,11 @@
 pageClass: flow-page
 ---
 
-# goal
+# Goal
 
 Hand the task to the agent as its own goal: the model keeps working, turn after turn, in one
 session, until it says the goal is met. It fits when the agent can tell for itself that the
-work is done; the catch is that it judges its own work, where [rlar](/flows/rlar) asks a
+work is done; the catch is that it judges its own work, where [RLAR](/flows/rlar) asks a
 separate reviewer instead. It needs a backend with a goal feature of its own.
 
 <FlowFacts flow="goal" />
@@ -15,4 +15,4 @@ separate reviewer instead. It needs a backend with a goal feature of its own.
 
 <FlowPlayer flow="goal" />
 
-See also: [rlar](/flows/rlar) · [ralph_loop](/flows/ralph-loop)
+See also: [RLAR](/flows/rlar) · [Ralph Loop](/flows/ralph-loop)

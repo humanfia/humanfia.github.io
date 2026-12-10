@@ -166,7 +166,7 @@ nothing to do with the change you just made.
 An agent left unsupervised will eventually declare victory on a build that compiles only part of
 the tree. What held this one together was the loop around the agents: a plan agreed up front,
 then rounds of building under an independent review. That loop was RLCR Flow, then a
-Claude Code plugin. It now lives on as the [humanize1 flow](/flows/humanize1), the same
+Claude Code plugin. It now lives on as the [RLCR flow](/flows/rlcr), the same
 plan-then-review loop run by Humanize. This task is why we started caring about the loop rather than the model, and it is
 the kind of task FlowBench is being assembled from.
 
@@ -176,4 +176,4 @@ says 563 files and about 24k insertions. The counts on this page are from its fi
 stands today, which is a little larger.</Sidenote>
 
 [The pull request, gem5/gem5#2969](https://github.com/gem5/gem5/pull/2969) ·
-[The humanize1 flow](/flows/humanize1)
+[The RLCR flow](/flows/rlcr)
