@@ -13,10 +13,8 @@
 .hf-home-root {
   --h-bg: var(--hf-paper-light);
   --h-bg-alt: var(--hf-paper);
-  --h-card: var(--hf-paper-white);
   --h-ink: var(--hf-ink-k);
   --h-ink-2: var(--hf-ink-2);
-  --h-ink-3: var(--hf-ink-3);
   --h-line: color-mix(in srgb, var(--hf-ink-k) 14%, transparent);
   /* Cyan as text beside the green (deeper, for contrast on paper), and the green as a shape. */
   --h-accent: var(--hf-cyan-deep);
@@ -37,10 +35,8 @@
 .dark .hf-home-root {
   --h-bg: var(--hf-night-page);
   --h-bg-alt: var(--hf-night);
-  --h-card: var(--hf-night-2);
   --h-ink: var(--hf-paper);
   --h-ink-2: var(--hf-paper-2);
-  --h-ink-3: var(--hf-paper-3);
   --h-line: color-mix(in srgb, var(--hf-paper) 14%, transparent);
   --h-accent: var(--hf-cyan);
   --h-on-ink: var(--hf-ink-k);
@@ -107,11 +103,6 @@
   height: 6px;
   background: var(--h-green);
 }
-.h-center .h-kicker,
-.h-kicker.h-center {
-  justify-content: center;
-}
-
 .h-display {
   margin: 0;
   font-size: clamp(44px, 7.6vw, 108px);
@@ -142,11 +133,6 @@
   letter-spacing: -0.012em;
   color: var(--h-ink-2);
   text-wrap: pretty;
-}
-
-/* The one emphasised word in a headline is the green, not a gradient. */
-.h-green {
-  color: var(--hf-cyan-deep);
 }
 
 .h-center {
@@ -278,493 +264,23 @@
   }
 }
 
-/* --------------------------------------------------------------------------- 2 manifesto */
-
-/* The argument as a picture (ManifestoScene.vue): four short captions beside a scene that
-   plays once. The scene's box has the shape of its viewBox at every width, so nothing moves
-   when the page mounts and the phone layout takes over. */
-.h-manifesto {
-  padding: clamp(80px, 14vh, 160px) 0;
-  background: var(--h-bg);
-  border-top: 6px solid var(--h-ink);
-}
-.h-manifesto-grid {
-  display: grid;
-  grid-template-columns: minmax(280px, 0.7fr) 1.3fr;
-  gap: clamp(28px, 4vw, 64px);
-  align-items: center;
-}
-.h-manifesto-acts {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.h-manifesto-acts li {
-  margin: 0;
-  font-size: clamp(26px, 3.2vw, 46px);
-  line-height: 1.08;
-  letter-spacing: -0.035em;
-  font-weight: 700;
-  color: var(--h-ink);
-  text-wrap: balance;
-}
-.h-manifesto-acts li + li {
-  margin-top: 0.42em;
-}
-.h-manifesto-acts li.last {
-  color: var(--hf-cyan-deep);
-}
-.h-manifesto-why {
-  margin: 28px 0 0;
-  max-width: 42ch;
-  font-size: clamp(16px, 1.4vw, 19px);
-  line-height: 1.5;
-  color: var(--h-ink-2);
-}
-.h-manifesto-replay {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 28px;
-  padding: 6px 0;
-  font-family: var(--vp-font-family-mono);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--h-ink-3);
-  transition: color 0.2s;
-}
-.h-manifesto-replay:hover {
-  color: var(--h-accent);
-}
-.h-manifesto-stage {
-  aspect-ratio: 720 / 344;
-}
-.h-manifesto-svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-.h-manifesto-svg text {
-  font-family: var(--vp-font-family-mono);
-  text-anchor: middle;
-}
-.h-manifesto .m-loop {
-  fill: none;
-  stroke: var(--h-ink);
-  stroke-width: 2;
-  stroke-dasharray: 1;
-}
-.h-manifesto .m-spoke {
-  stroke: var(--h-ink-3);
-  stroke-width: 1.2;
-  stroke-dasharray: 3 5;
-}
-.h-manifesto .m-exit,
-.h-manifesto .m-arrow {
-  stroke: var(--h-ink);
-  stroke-width: 2;
-}
-.h-manifesto .m-exit {
-  stroke-dasharray: 1;
-}
-.h-manifesto .m-chip-plate {
-  fill: var(--h-ink);
-}
-.h-manifesto .m-pulse {
-  fill: none;
-  stroke: var(--h-green);
-  stroke-width: 3;
-  opacity: 0;
-}
-.h-manifesto .m-ver {
-  fill: var(--h-on-ink);
-  font-family: var(--vp-font-family-base);
-  font-size: 32px;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-}
-.h-manifesto .m-label,
-.h-manifesto .m-board-title {
-  /* a halo of the page's colour keeps a label clear of the loop it sits on */
-  paint-order: stroke;
-  stroke: var(--h-bg);
-  stroke-width: 6px;
-  stroke-linejoin: round;
-  fill: var(--h-ink-2);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-.h-manifesto .m-card {
-  fill: var(--h-card);
-  stroke: var(--h-ink);
-  stroke-width: 1.5;
-}
-.h-manifesto .m-card-text {
-  fill: var(--h-ink);
-  font-size: 13px;
-  font-weight: 700;
-}
-/* The heads in the flow grammar's colours (`flow-ui`): the maker a disc, the reviewer a ring
-   that says what it found, the stop condition a square that fills when it fires. */
-.h-manifesto .m-head circle {
-  fill: var(--h-card);
-  stroke: var(--hue);
-  stroke-width: 4;
-}
-.h-manifesto .m-maker circle {
-  fill: var(--hue);
-}
-.h-manifesto .m-verdict {
-  fill: var(--flow-done);
-  font-family: var(--vp-font-family-base);
-  font-size: 22px;
-  font-weight: 800;
-}
-.h-manifesto .m-verdict.no {
-  fill: var(--flow-mark);
-}
-.h-manifesto .m-gate-edge {
-  fill: var(--h-card);
-  stroke: var(--h-ink);
-  stroke-width: 3;
-}
-.h-manifesto .m-gate-fill {
-  fill: var(--flow-done);
-}
-.h-manifesto .m-token {
-  fill: var(--h-green);
-}
-.h-manifesto .m-board-frame {
-  fill: var(--h-card);
-  stroke: var(--h-line);
-  stroke-width: 1.5;
-}
-.h-manifesto .m-board-flash {
-  fill: none;
-  stroke: var(--h-green);
-  stroke-width: 3;
-}
-.h-manifesto .m-board-title {
-  stroke: var(--h-card);
-  text-anchor: start;
-  font-size: 12px;
-}
-.h-manifesto .m-board-rule {
-  stroke: var(--h-line);
-}
-.h-manifesto .m-rank {
-  fill: var(--h-ink-3);
-  font-size: 13px;
-  font-weight: 700;
-  text-anchor: start;
-}
-.h-manifesto .m-bar {
-  fill: var(--h-ink-3);
-  opacity: 0.45;
-}
-.h-manifesto .m-bar-ours {
-  fill: var(--h-green);
-  opacity: 1;
-}
-.h-manifesto .m-score {
-  fill: var(--h-ink-2);
-  font-size: 13px;
-  font-weight: 700;
-  text-anchor: end;
-}
-.h-manifesto .m-score-ours {
-  fill: var(--h-accent);
-}
-
-@media (max-width: 960px) {
-  .h-manifesto-grid {
-    grid-template-columns: 1fr;
-  }
-  .h-manifesto-acts li {
-    font-size: clamp(24px, 5.4vw, 36px);
-  }
-  .h-manifesto-replay {
-    margin-top: 16px;
-  }
-}
-/* On a phone the leaderboard goes under the loop, and the labels are set larger in the viewBox
-   so that they come out at about the same size on screen. */
-@media (max-width: 640px) {
-  .h-manifesto-stage {
-    aspect-ratio: 440 / 640;
-  }
-  .h-manifesto .m-label,
-  .h-manifesto .m-card-text,
-  .h-manifesto .m-rank,
-  .h-manifesto .m-score,
-  .h-manifesto .m-board-title {
-    font-size: 15px;
-  }
-}
-
-/* ------------------------------------------------------------------------------- 3 stack */
-
-/* The paragraphs scroll as paragraphs; the picture beside them is sticky. Each paragraph is
-   most of a screen tall so one is in the middle of the window at a time. */
-.h-stack {
-  padding: clamp(96px, 14vh, 168px) 0 clamp(48px, 8vh, 96px);
-  background: var(--h-bg);
-}
-.h-stack .h-head {
-  margin-bottom: 0;
-}
-.h-stack-grid {
-  display: grid;
-  grid-template-columns: 1.15fr minmax(300px, 0.85fr);
-  gap: clamp(24px, 4vw, 64px);
-  max-width: var(--h-max);
-  margin: 0 auto;
-  padding: 0 var(--h-pad);
-}
-.h-stack-art {
-  position: relative;
-}
-.h-stack-canvas {
-  position: sticky;
-  top: calc(var(--vp-nav-height) + (100svh - var(--vp-nav-height) - min(76svh, 720px)) / 2);
-  display: block;
-  width: 100%;
-  height: min(76svh, 720px);
-}
-.h-steps {
-  display: grid;
-}
-.h-step {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: 72svh;
-  padding: 24px 0 24px 28px;
-  border-left: 2px solid var(--h-line);
-  opacity: 0.32;
-  transition: opacity 0.5s var(--h-ease), border-color 0.5s var(--h-ease);
-}
-.h-step.on {
-  opacity: 1;
-  border-left-color: var(--h-green);
-}
-.h-step h3 {
-  margin: 10px 0 0;
-  font-size: clamp(26px, 2.8vw, 40px);
-  line-height: 1.06;
-  letter-spacing: -0.03em;
-  font-weight: 800;
-  color: var(--h-ink);
-}
-.h-step p:not(.h-step-tag) {
-  margin: 16px 0 20px;
-  font-size: clamp(16px, 1.3vw, 19px);
-  line-height: 1.55;
-  color: var(--h-ink-2);
-}
-.h-step-tag {
-  margin: 0;
-  font-family: var(--vp-font-family-mono);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--h-ink-2);
-}
-.h-step.on .h-step-tag {
-  color: var(--h-accent);
-}
-
 /* ---------------------------------------------------------------------- shared sections */
 
 .h-section {
   position: relative;
-  padding: clamp(96px, 14vh, 168px) 0;
+  padding: clamp(56px, 7.5vw, 112px) 0;
   background: var(--h-bg);
 }
 .h-alt {
   background: var(--h-bg-alt);
 }
-.h-head {
-  max-width: 1000px;
-  margin-bottom: clamp(44px, 6vh, 72px);
-}
-.h-row {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
-  max-width: none;
-}
-
-/* --------------------------------------------------------------------------- 6 runtime */
-
-.h-marquee {
-  position: relative;
-  margin: 0 0 clamp(48px, 7vh, 80px);
-  overflow: hidden;
-  border-top: 2px solid var(--h-ink);
-  border-bottom: 2px solid var(--h-ink);
-}
-.h-marquee-row {
-  display: flex;
-  width: max-content;
-  animation: h-marquee 36s linear infinite;
-}
-.h-marquee-set {
-  display: flex;
-}
-.h-marquee b {
-  display: flex;
-  align-items: center;
-  gap: 28px;
-  padding: 18px 28px 18px 0;
-  font-family: var(--vp-font-family-mono);
-  font-size: clamp(18px, 1.8vw, 26px);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--h-ink);
-}
-.h-marquee b::after {
-  /* A small green disc between names: the H's circle, as a bullet. */
-  content: '';
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--h-green);
-}
-@keyframes h-marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-/* The terminal is the one dark plate on a light page, and stays ink in both modes. */
-.h-term {
-  max-width: 1040px;
-  margin: 0 auto;
-  border-radius: var(--h-radius);
-  overflow: hidden;
-  background: var(--hf-ink-k);
-  border: 1px solid color-mix(in srgb, var(--hf-paper) 14%, transparent);
-  box-shadow: 12px 12px 0 0 var(--h-green);
-}
-.h-term-bar {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 16px;
-  border-bottom: 1px solid color-mix(in srgb, var(--hf-paper) 10%, transparent);
-}
-.h-term-bar i {
-  width: 12px;
-  height: 12px;
-  background: color-mix(in srgb, var(--hf-paper) 22%, transparent);
-}
-.h-term-bar i:first-child {
-  border-radius: 50%;
-  background: var(--hf-green);
-}
-.h-term-bar span {
-  flex: 1;
-  text-align: center;
-  font-family: var(--vp-font-family-mono);
-  font-size: 12px;
-  color: var(--hf-paper-3);
-}
-.h-copy {
-  padding: 4px 12px;
-  font-family: var(--vp-font-family-mono);
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--hf-paper);
-  background: color-mix(in srgb, var(--hf-paper) 10%, transparent);
-  transition: background-color 0.2s;
-}
-.h-copy:hover {
-  background: color-mix(in srgb, var(--hf-paper) 18%, transparent);
-}
-/* Wrapped rather than scrolled: on a phone the install line is longer than the card, and a
-   command you have to scroll sideways to read is a command people copy half of. */
-.h-term pre {
-  margin: 0;
-  padding: 26px 28px 30px;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  font-family: var(--vp-font-family-mono);
-  font-size: clamp(13px, 1.25vw, 16px);
-  line-height: 1.9;
-  color: var(--hf-paper);
-}
-.h-term .p {
-  color: var(--hf-cyan-deep);
-}
-.dark .h-term .p {
-  color: var(--hf-cyan-deep);
-}
-.h-caret {
-  display: inline-block;
-  width: 9px;
-  height: 1.15em;
-  margin-left: 2px;
-  vertical-align: -0.2em;
-  background: var(--hf-paper);
-  animation: h-blink 1s steps(1) infinite;
-}
-@keyframes h-blink {
-  50% {
-    opacity: 0;
-  }
-}
-
-.h-features {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0;
-  max-width: 1320px;
-  margin: clamp(56px, 8vh, 88px) auto 0;
-  border-top: 2px solid var(--h-ink);
-}
-.h-feature {
-  padding: 24px 28px 8px 0;
-}
-.h-feature + .h-feature {
-  padding-left: 28px;
-  border-left: 1px solid var(--h-line);
-}
-.h-feature h3 {
-  margin: 0;
-  font-size: 21px;
-  letter-spacing: -0.02em;
-  font-weight: 800;
-  color: var(--h-ink);
-}
-.h-feature p {
-  margin: 10px 0 0;
-  font-size: 16px;
-  line-height: 1.55;
-  color: var(--h-ink-2);
-}
-.h-more {
-  margin-top: 40px;
-}
-
-/* ------------------------------------------------------------------------------- 8 cta */
-
 /* The last word, on the ink, with the green circle hanging in the corner where the H keeps it. */
 .h-cta {
-  padding: clamp(140px, 22vh, 240px) 0;
+  padding: clamp(96px, 10vw, 160px) 0;
   overflow: hidden;
   background: var(--hf-ink-k);
   --h-ink: var(--hf-paper);
   --h-ink-2: var(--hf-paper-2);
-  --h-ink-3: var(--hf-paper-3);
   --h-on-ink: var(--hf-ink-k);
   --h-accent: var(--hf-cyan);
   --h-line: color-mix(in srgb, var(--hf-paper) 14%, transparent);
@@ -775,9 +291,9 @@
 .h-cta::before {
   content: '';
   position: absolute;
-  top: clamp(40px, 8vh, 90px);
+  top: 28px;
   right: clamp(24px, 9vw, 160px);
-  width: clamp(72px, 10vw, 150px);
+  width: clamp(40px, 5vw, 76px);
   aspect-ratio: 1;
   border-radius: 50%;
   background: var(--hf-green);
@@ -796,24 +312,8 @@
   transform-origin: 0 50%;
 }
 .h-cta .h-display {
-  font-size: clamp(56px, 10vw, 150px);
+  font-size: clamp(44px, 6vw, 90px);
   padding-bottom: 0.06em;
-}
-.h-cta .h-gradient {
-  color: var(--h-ink);
-}
-.h-small {
-  margin-top: 40px;
-  font-family: var(--vp-font-family-mono);
-  font-size: 14px;
-  color: var(--h-ink-3);
-}
-.h-small a {
-  color: var(--h-ink-2) !important;
-  text-decoration: none !important;
-}
-.h-small a:hover {
-  color: var(--h-accent) !important;
 }
 .h-cta .h-wrap {
   position: relative;
@@ -835,67 +335,9 @@
   transform: none;
 }
 
-/* ------------------------------------------------------------------------------ narrow */
-
-@media (max-width: 960px) {
-  /* The picture rides at the top of the window, the paragraphs scroll under it. */
-  .h-stack-grid {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-  .h-stack-art {
-    position: sticky;
-    top: var(--vp-nav-height);
-    z-index: 1;
-    margin: 0 calc(var(--h-pad) * -1);
-    background: var(--h-bg);
-    border-bottom: 1px solid var(--h-line);
-  }
-  .h-stack-canvas {
-    position: static;
-    height: 34svh;
-  }
-  .h-step {
-    min-height: 52svh;
-    padding-left: 20px;
-  }
-  .h-step h3 {
-    font-size: clamp(22px, 5.6vw, 28px);
-  }
-  .h-step p:not(.h-step-tag) {
-    margin: 10px 0 12px;
-    font-size: 15px;
-    line-height: 1.5;
-  }
-  .h-features {
-    grid-template-columns: 1fr;
-  }
-  .h-feature,
-  .h-feature + .h-feature {
-    padding: 22px 0 8px;
-    border-left: 0;
-  }
-  .h-feature + .h-feature {
-    border-top: 1px solid var(--h-line);
-  }
-}
-
-/* -------------------------------------------------------------------------- less motion */
-
 @media (prefers-reduced-motion: reduce) {
-  .h-step {
-    opacity: 1;
-  }
-  .h-caret,
-  .h-marquee-row {
-    animation: none;
-  }
-  .h-marquee-row {
-    flex-wrap: wrap;
-    width: auto;
-    justify-content: center;
-  }
-  .h-marquee-set[aria-hidden='true'] {
-    display: none;
+  .h-btn, .h-btn:hover {
+    transition: none;
+    transform: none;
   }
 }

@@ -18,10 +18,6 @@
 
 export const MARK = { width: 96, height: 108 }
 
-/** The rise of the diagonal per unit across: one in three, 18.4 degrees. */
-export const SLOPE = 1 / 3
-export const ANGLE = Math.atan(SLOPE)
-
 /** The whole H as one outline (the circle is separate, and optional). */
 export const MARK_PATH = 'M0 0H24V50L96 26V108H72V55L24 71V108H0Z'
 
