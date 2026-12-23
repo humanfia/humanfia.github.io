@@ -38,16 +38,14 @@ its source next to the rendered page.
       - { name: FlashKDA, score: 1 }
   ```
 
-- **An optional home-page achievement**, for news posts only. A post with an `achievement:`
-  block puts one tile in the home page's Achievements mosaic, linked to the post. `topic` is
-  free-form and need not be a project: posts that name the same topic (compared
-  case-insensitively) are one achievement told over time, and only the newest of them gets a
-  tile. Tile sizes are chosen from the number of tiles, so there is nothing to lay out.
+- **Optional achievement metadata**, for news posts only. Project pages such as HOA use the
+  newest post per `topic` (case-insensitive) in their result strips. The home page lists
+  recent news by date, whether or not the post has an `achievement:` block.
 
   ```yaml
   achievement:
-    topic: PutnamBench   # required; one tile per topic, the newest post's
-    value: 672           # required; counts up from `from` (default 0)
+    topic: PutnamBench   # required; one result per topic, the newest post's
+    value: 672           # required
     from: 0
     decimals: 0
     prefix: ""
@@ -61,9 +59,7 @@ its source next to the rendered page.
       - { name: ours, score: 1.39, us: true }
   ```
 
-  `checks` draws one ticked box per point of `value`. `ring` fills `value / of`. `grid` and
-  `dots` light `value` cells of `of` (without `of`, the grid rounds up to rows of twenty).
-  `versus` and `bars` draw `board` against its best score, with `us` in the accent (pink). A block without a
+  Visualization metadata is optional. A block without a
   topic, a numeric value or a label, with an unknown `viz`, or with a ring or dots and no `of`
   or versus or bars and no `board`, fails the build.
 - **Sections.** Each `##` is numbered automatically (01, 02, …). On screens 1360px and wider,

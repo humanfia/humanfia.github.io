@@ -6,7 +6,7 @@ pageClass: hf-home
 # The whole page is one component: its sections are scenes, not prose, so there is no hero
 # block and no .vp-doc wrapper -- see .vitepress/theme/home/.
 markdownStyles: false
-description: Open-source flows that organise coding agents for long-horizon work, the runtime that runs them, and results checked by outside graders.
+description: Write a flow in Python. Let Humanize coordinate coding agents across sessions, workspaces and machines. Explore the open-source runtime, flows and latest news from Humanfia.
 ---
 
 <HomeLanding />

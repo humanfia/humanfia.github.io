@@ -1,193 +1,163 @@
 <script setup lang="ts">
-// The ambition, as a poster: one flow framework at the foot of a rising diagonal, the five
-// numbers it is meant to carry stepping up it, and the green circle -- the dot of the H -- climbing
-// to the top corner. It plays once, when the section comes into view. With reduced motion the
-// poster is simply shown finished.
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { ref } from 'vue'
+import { onFirstSight } from './motion'
 
-const SCALE = [
-  { n: '100T', what: 'model' },
-  { n: '1K', what: 'tokens per second' },
-  { n: '1M', what: 'agents' },
-  { n: '1M', what: 'environments and containers' },
-  { n: '1M', what: 'minutes' },
+const targets = [
+  ['1', 'flow framework'],
+  ['100T', 'model parameters'],
+  ['1K', 'tokens per second'],
+  ['1M', 'agents'],
+  ['1M', 'environments and containers'],
+  ['1M', 'minutes'],
 ]
-
-const root = ref<HTMLElement | null>(null)
-const on = ref(false)
-let io: IntersectionObserver | null = null
-onMounted(() => {
-  if (!root.value || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    on.value = true
-    return
-  }
-  io = new IntersectionObserver(
-    ([entry]) => {
-      if (entry.isIntersecting) {
-        on.value = true
-        io?.disconnect()
-      }
-    },
-    { threshold: 0.3 },
-  )
-  io.observe(root.value)
-})
-onBeforeUnmount(() => io?.disconnect())
+const poster = ref<HTMLElement | null>(null)
+const active = ref(false)
+onFirstSight(poster, () => active.value = true, .1)
 </script>
 
 <template>
-  <section ref="root" class="vis" :class="{ on }" aria-labelledby="vision-title">
-    <div class="vis-plane" aria-hidden="true" />
-    <div class="vis-beam" aria-hidden="true" />
-    <span class="vis-dot" aria-hidden="true" />
-    <div class="vis-wrap">
-      <h2 id="vision-title" class="vis-title">Long-term target</h2>
-      <ol class="vis-scale">
-        <li v-for="(s, i) in SCALE" :key="s.what" :style="{ '--i': i }">
-          <b>{{ s.n }}</b><span>{{ s.what }}</span>
+  <section ref="poster" class="vision" :class="{ active }" aria-labelledby="vision-title">
+    <div class="h-wrap">
+      <header>
+        <h2 id="vision-title" class="h-kicker">Long-term targets</h2>
+        <p>One flow for a problem too large for any single model.</p>
+      </header>
+      <ol>
+        <li v-for="([value, label], i) in targets" :key="label" :style="{ '--i': i }">
+          <b>{{ value }}</b>
+          <span>{{ label }}</span>
         </li>
       </ol>
-      <p class="vis-goal">One flow framework at this scale, working on a problem too large for any single model.</p>
-      <p class="vis-note">These are targets we are building toward. What we can measure today is on <a href="/blog/2026-10-14-flow-science">Flow Science</a>.</p>
+      <a href="/blog/2026-10-14-flow-science">What we can measure today <span aria-hidden="true">→</span></a>
     </div>
   </section>
 </template>
 
 <style scoped>
-.vis {
-  --ink: #141a1f;
-  --paper: #e8f0f2;
+.vision {
   position: relative;
-  overflow: hidden;
-  padding: 120px 0 110px;
-  background: var(--ink);
-  color: var(--paper);
   isolation: isolate;
+  overflow: hidden;
+  color: var(--hf-paper-light);
+  background: var(--hf-ink-k);
+  padding: clamp(48px, 7vw, 96px) 0;
 }
-.dark .vis {
-  --ink: #e8f0f2;
-  --paper: #141a1f;
+.dark .vision {
+  background: var(--hf-slate);
+  border-block: 1px solid var(--h-line);
 }
-.vis-plane {
+.vision::before, .vision::after {
+  content: '';
   position: absolute;
-  inset: -20% -10% auto auto;
-  width: 70%;
-  height: 160%;
-  background: color-mix(in srgb, var(--paper) 6%, transparent);
-  transform: rotate(-18deg) translateX(30%);
-  transform-origin: top right;
   z-index: -1;
+  top: 50%;
+  right: -10%;
+  width: 120%;
+  height: clamp(32px, 5vw, 80px);
+  background: var(--hf-cyan);
+  opacity: .065;
+  transform: rotate(-18.435deg);
 }
-.vis-beam {
-  position: absolute;
-  left: -10%;
-  bottom: 10%;
-  width: 130%;
-  height: 12px;
-  background: var(--hf-green);
-  transform: rotate(-18deg) scaleX(0);
-  transform-origin: left center;
-  transition: transform 1.6s cubic-bezier(0.2, 0.8, 0.2, 1);
-  z-index: -1;
+.vision::after {
+  height: 1px;
+  background: var(--h-green);
+  opacity: .35;
 }
-.vis.on .vis-beam {
-  transform: rotate(-18deg) scaleX(1);
+header {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
 }
-.vis-dot {
-  position: absolute;
-  width: clamp(56px, 9vw, 120px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--hf-green);
-  left: 6%;
-  bottom: 6%;
-  transition: left 2.2s cubic-bezier(0.3, 0, 0.1, 1) 0.4s, bottom 2.2s cubic-bezier(0.5, 0, 0.2, 1) 0.4s;
-  z-index: -1;
-}
-.vis.on .vis-dot {
-  left: 84%;
-  bottom: 74%;
-}
-.vis-wrap {
-  max-width: 1152px;
-  margin: 0 auto;
-  padding: 0 24px;
-}
-.vis-title {
-  margin: 0;
-  /* two balanced lines, kept clear of the green circle that climbs to the top corner */
-  max-width: 13ch;
-  text-wrap: balance;
-  font-size: clamp(40px, 7vw, 88px);
-  line-height: 0.95;
-  letter-spacing: -0.04em;
-  font-weight: 800;
+.h-kicker {
+  align-self: start;
+  color: inherit;
+  margin: 8px 0 0;
   border: 0;
   padding: 0;
 }
-.vis-scale {
+p {
+  margin: 0;
+  font-size: clamp(30px, 3.75vw, 58px);
+  font-weight: 650;
+  line-height: 1.06;
+  letter-spacing: -.045em;
+  max-width: 25ch;
+  text-wrap: balance;
+}
+ol {
   display: grid;
-  gap: 4px;
-  margin: 40px 0 0;
-  padding: 0;
+  grid-template-columns: repeat(3, 1fr);
   list-style: none;
+  margin: clamp(32px, 4vw, 62px) 0 34px;
+  padding: 0;
+  row-gap: 30px;
 }
-.vis-scale li {
-  display: flex;
-  align-items: baseline;
-  gap: 16px;
-  margin-left: calc(var(--i) * clamp(14px, 4vw, 64px));
-  opacity: 0;
-  transform: translate(-30px, 12px);
-  transition: opacity 0.6s ease calc(0.3s + var(--i) * 0.16s), transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) calc(0.3s + var(--i) * 0.16s);
+li {
+  position: relative;
+  padding: 16px 12px 0 0;
+  border-top: 1px solid color-mix(in srgb, currentColor 24%, transparent);
 }
-.vis.on .vis-scale li {
-  opacity: 1;
-  transform: none;
+li::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--h-green);
 }
-.vis-scale b {
-  min-width: 2.3em;
-  font: 800 clamp(34px, 5.4vw, 64px) / 1 var(--vp-font-family-base);
-  letter-spacing: -0.04em;
+b {
+  display: block;
+  font-size: clamp(52px, 7.8vw, 110px);
+  line-height: 1;
+  font-weight: 750;
+  letter-spacing: -.065em;
 }
-.vis-scale span {
-  font: 600 clamp(13px, 1.6vw, 17px) / 1.3 var(--vp-font-family-mono);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: color-mix(in srgb, var(--paper) 72%, transparent);
+li:first-child b, a span {
+  color: var(--h-green);
 }
-.vis-goal {
-  margin: 36px 0 0;
-  font-size: clamp(20px, 2.6vw, 30px);
+li span {
+  display: block;
+  margin-top: 6px;
+  font: 500 clamp(14px, 1.25vw, 19px)/1.3 var(--vp-font-family-mono);
+  color: var(--hf-paper-2);
+}
+a {
+  font-size: 15px;
   font-weight: 600;
-  letter-spacing: -0.01em;
-}
-.vis-note {
-  margin: 28px 0 0;
-  max-width: 46ch;
-  font-size: 13.5px;
-  line-height: 1.5;
-  color: color-mix(in srgb, var(--paper) 70%, transparent);
-}
-.vis-note a {
   color: inherit;
+}
+a:hover {
   text-decoration: underline;
-  text-decoration-color: var(--hf-green);
+  text-underline-offset: 4px;
 }
-@media (max-width: 640px) {
-  .vis {
-    padding-top: 150px;
+@media (max-width: 720px) {
+  header {
+    display: block;
   }
-  .vis.on .vis-dot {
-    left: calc(100% - 90px);
-    bottom: calc(100% - 110px);
+  .h-kicker {
+    margin: 0 0 18px;
+  }
+  ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 20px;
+  }
+  li span {
+    font-size: 13px;
+    overflow-wrap: anywhere;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .vis-beam,
-  .vis-dot,
-  .vis-scale li {
-    transition: none !important;
+@media (prefers-reduced-motion: no-preference) {
+  .active::after {
+    animation: draw 1.3s var(--h-ease);
   }
+  .active li::before {
+    animation: beat .65s ease-out calc(var(--i) * .11s);
+  }
+}
+@keyframes draw {
+  from { transform: rotate(-18.435deg) scaleX(0); }
+}
+@keyframes beat {
+  40% { transform: scale(2); }
 }
 </style>
