@@ -1,7 +1,6 @@
 import { createContentLoader } from 'vitepress'
 
-// The home page's achievements, read off the news at build time. A news post that has an
-// `achievement:` block in its frontmatter puts one tile on the home page; posts that name the
+// Project result strips, read from news frontmatter at build time. Posts that name the
 // same `topic` are one achievement told over time, so only the newest of them is shown. A topic
 // is whatever the post says it is -- a benchmark, a contest, a codebase -- not a project page.
 export type Viz = 'checks' | 'versus' | 'bars' | 'ring' | 'grid' | 'dots'
@@ -9,7 +8,6 @@ export type Viz = 'checks' | 'versus' | 'bars' | 'ring' | 'grid' | 'dots'
 export interface Achievement {
   /** Free-form, and the dedupe key: compared trimmed and case-insensitively. */
   topic: string
-  /** The number on the tile; it counts up from `from` (default 0) with `decimals` places. */
   value: number
   from?: number
   decimals?: number
