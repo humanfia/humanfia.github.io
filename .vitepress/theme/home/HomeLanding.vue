@@ -1,15 +1,15 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useData } from 'vitepress'
 import HomeNews from './HomeNews.vue'
-import { HeroScene, StackField, fitScene } from './fields'
+import HeroFilm from './HeroFilm.vue'
+import { StackField } from './fields'
 import HomeVision from './HomeVision.vue'
 import ManifestoScene from './ManifestoScene.vue'
 import {
   clamp,
   onFirstSight,
   prefersReducedMotion,
-  span,
   useScrollProgress,
   vReveal,
 } from './motion'
@@ -20,35 +20,6 @@ const motion = ref(false)
 const GITHUB = 'https://github.com/humanfia'
 const REPO = 'https://github.com/humanfia/humanize'
 const DOCS = '/humanize/'
-
-// ------------------------------------------------------------------------------------ hero
-
-const heroEl = ref<HTMLElement | null>(null)
-const heroSvg = ref<SVGSVGElement | null>(null)
-const heroArt = ref<HTMLElement | null>(null)
-// How far the hero has scrolled off the top, 0..1: one screen of ordinary scrolling, not a pin.
-const heroP = useScrollProgress(heroEl, (box) => clamp(-box.top / box.height))
-let hero: HeroScene | null = null
-
-const heroCopy = computed(() => {
-  if (!motion.value) return {}
-  const out = span(heroP.value, 0.05, 0.6)
-  return { opacity: 1 - out, transform: `translate3d(0, ${-out * 60}px, 0)` }
-})
-const cueOpacity = computed(() => 1 - span(heroP.value, 0, 0.06))
-
-/** Where the H stands at rest, read off the layout every frame: the copy decides how much room
- *  the art column has, and the whole construction -- not just the H -- is fitted into it. */
-function heroAnchor() {
-  const art = heroArt.value!.getBoundingClientRect()
-  const stage = heroSvg.value!.getBoundingClientRect()
-  const left = art.left - stage.left
-  // Beside the copy, the art may use the page's right margin too, up to a gutter from the edge:
-  // the construction is the loudest thing on the page and should not be boxed in by the grid.
-  const wide = stage.width > 900
-  const width = wide ? stage.width - left - 24 : art.width
-  return fitScene({ left, top: art.top - stage.top, width, height: art.height })
-}
 
 // ----------------------------------------------------------------------------------- stack
 
@@ -137,57 +108,34 @@ const FEATURES = [
 onMounted(() => {
   const still = prefersReducedMotion()
   motion.value = !still
-  if (heroSvg.value) hero = new HeroScene(heroSvg.value, still, heroAnchor)
   if (stackCanvas.value) stack = new StackField(stackCanvas.value, still)
 })
 
-watch(heroP, (p) => {
-  if (!hero) return
-  hero.progress = p
-  hero.update()
-})
 watch(stackP, (p) => {
   if (!stack) return
   stack.target = p
   stack.update()
 })
-// The hero is SVG whose fills are CSS variables, so it flips with the theme by itself; the
-// stack is a canvas and has to be told to read the palette again.
 watch(isDark, () => stack?.recolor())
 
 onBeforeUnmount(() => {
-  hero?.destroy()
   stack?.destroy()
 })
 </script>
 
 <template>
   <div class="hf-home-root" :class="{ 'hf-motion': motion }">
-    <!-- 1. The hero: the H is built from its pieces, and comes apart again as it leaves. -->
-    <section ref="heroEl" class="h-hero" aria-labelledby="hero-title">
-      <div class="h-hero-stage">
-        <svg ref="heroSvg" class="h-hero-svg" aria-hidden="true" />
-        <div class="h-hero-grid">
-          <div class="h-hero-copy" :style="heroCopy">
-            <p class="h-kicker h-load" style="--d: 0.1s">Open-source agent flows</p>
-            <h1 id="hero-title" class="h-display h-load" style="--d: 0.25s">
-              We build the flow around the agents.
-            </h1>
-            <p class="h-lead h-load" style="--d: 0.45s">
-              Open-source flows that organise coding agents for long-horizon work, the runtime
-              that runs them, and results checked by outside graders.
-            </p>
-            <div class="h-actions h-load" style="--d: 0.6s">
-              <a class="h-btn h-btn-primary" href="/humanize/">Get started</a>
-              <a class="h-btn h-btn-ghost" :href="GITHUB" target="_blank" rel="noreferrer">
-                View on GitHub <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </div>
-          <div ref="heroArt" class="h-hero-art" aria-hidden="true" />
+    <section class="h-hero h-wrap" aria-labelledby="hero-title">
+      <div class="h-hero-copy">
+        <p class="h-kicker">Open-source agent flows</p>
+        <h1 id="hero-title" class="h-display">We build the<br />flow around<br />the agents<span>.</span></h1>
+        <p class="h-lead">Write a flow in Python. Let Humanize coordinate coding agents across sessions, workspaces and machines.</p>
+        <div class="h-actions">
+          <a class="h-btn h-btn-primary" :href="DOCS">Get started <span aria-hidden="true">→</span></a>
+          <a class="h-btn h-btn-ghost" :href="GITHUB">GitHub <span aria-hidden="true">↗</span></a>
         </div>
-        <div class="h-cue" :style="{ opacity: cueOpacity }" aria-hidden="true"><span /></div>
       </div>
+      <HeroFilm />
     </section>
 
     <HomeVision />

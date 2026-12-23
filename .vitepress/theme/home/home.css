@@ -223,155 +223,59 @@
 
 /* -------------------------------------------------------------------------------- 1 hero */
 
-/* One screen tall and not pinned: it scrolls away like anything else, and the picture comes
-   apart as it goes (fields.ts). */
 .h-hero {
-  position: relative;
-  background: var(--h-bg);
-}
-.h-hero-stage {
-  position: relative;
-  height: 100vh;
-  height: 100svh;
-  min-height: 600px;
-  max-height: 1100px;
-  overflow: hidden;
-}
-.h-hero-svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-/* Copy on the left, the H on the right. The right column is an empty box: the SVG behind the
-   whole stage reads its position and builds the H in it. */
-.h-hero-grid {
-  position: relative;
-  z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: 46fr 54fr;
   align-items: center;
-  gap: clamp(24px, 4vw, 64px);
-  max-width: var(--h-max);
-  height: 100%;
-  margin: 0 auto;
-  padding: var(--vp-nav-height) var(--h-pad) 0;
-  pointer-events: none;
-}
-.h-hero-copy {
-  min-width: 0;
-  pointer-events: auto;
+  min-height: min(94svh, 1000px);
+  padding-top: calc(var(--vp-nav-height) + clamp(36px, 6vh, 80px));
+  padding-bottom: clamp(40px, 7vh, 92px);
 }
 .h-hero .h-display {
-  font-size: clamp(42px, 5.6vw, 88px);
+  font-size: clamp(48px, 6.45vw, 98px);
+  letter-spacing: -.065em;
+  line-height: .98;
 }
-.h-hero-copy .h-lead {
-  max-width: 30em;
+.h-hero .h-display span {
+  color: var(--h-green);
 }
-.h-hero-copy .h-actions {
-  margin-top: 34px;
+.h-hero .h-lead {
+  max-width: 26em;
+  margin-top: 26px;
+  text-wrap: pretty;
 }
-.h-hero-art {
-  height: min(74svh, 700px);
-  min-height: 0;
+.h-hero .h-btn span {
+  margin-left: 10px;
+  font-size: 20px;
 }
-
-/* The hero's construction (fields.ts HeroScene). Mark units, scaled by the world group, so
-   every stroke that should stay a hairline at any size is non-scaling. */
-.hf-c-ink {
-  fill: var(--hf-mark);
-}
-.hf-c-green {
-  fill: var(--h-green);
-}
-/* The disc is Hyacine's cyan at a whisper: a plane behind the letter, loud enough to be a shape
-   in its own right and quiet enough that the green is still the only thing that shouts. */
-.hf-c-disc {
-  fill: color-mix(in srgb, var(--hf-cyan) 16%, var(--h-bg));
-}
-.hf-c-hair line,
-.hf-c-hair path,
-.hf-c-hair circle {
-  fill: none;
-  stroke: var(--h-ink-3);
-  stroke-width: 1px;
-  vector-effect: non-scaling-stroke;
-}
-.hf-c-hatch {
-  stroke: var(--h-ink);
-  stroke-width: 2px;
-  vector-effect: non-scaling-stroke;
-}
-.hf-c-outline {
-  fill: none;
-  stroke: var(--hf-cyan);
-  stroke-width: 2px;
-  vector-effect: non-scaling-stroke;
-}
-.hf-c-rail {
-  stroke: var(--h-ink);
-  stroke-width: 2px;
-  vector-effect: non-scaling-stroke;
-}
-.hf-c-ring {
-  fill: none;
-  stroke: var(--h-green);
-  stroke-width: 2px;
-  vector-effect: non-scaling-stroke;
-}
-.hf-c-notch {
-  fill: var(--h-bg);
-}
-.hf-c-wedge {
-  fill: var(--h-green);
-}
-.hf-c-band {
-  fill: var(--h-ink);
-}
-.hf-c-label {
-  font-family: var(--vp-font-family-mono);
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  fill: var(--h-ink-2);
-}
-
-/* The first paint: each line rises in once, in order, on the hero's own clock. */
-.h-load {
-  animation: h-rise 0.9s var(--h-ease) both;
-  animation-delay: var(--d, 0s);
-}
-@keyframes h-rise {
-  from {
-    opacity: 0;
-    transform: translateY(28px);
+@media (max-width: 800px) {
+  .h-hero {
+    grid-template-columns: 1fr;
+    padding-top: calc(var(--vp-nav-height) + 36px);
+    padding-bottom: 24px;
+    gap: 24px;
   }
-}
-
-/* The cue: a short bar that drops, like a rule being drawn down. */
-.h-cue {
-  position: absolute;
-  left: 50%;
-  bottom: 26px;
-  width: 2px;
-  height: 44px;
-  margin-left: -1px;
-  background: var(--h-line);
-  overflow: hidden;
-}
-.h-cue span {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 2px;
-  height: 16px;
-  background: var(--h-green);
-  animation: h-cue 1.8s var(--h-ease) infinite;
-}
-@keyframes h-cue {
-  0% { transform: translateY(-16px); }
-  70%,
-  100% { transform: translateY(44px); }
+  .h-hero .h-display {
+    font-size: clamp(42px, min(12vw, 7.5svh), 72px);
+  }
+  .h-hero .h-kicker {
+    margin-bottom: 14px;
+  }
+  .h-hero .h-lead {
+    font-size: 17px;
+    margin-top: 16px;
+  }
+  .h-hero .h-actions {
+    margin-top: 22px;
+  }
+  .h-btn {
+    padding: 0 16px;
+    height: 46px;
+    font-size: 15px;
+  }
+  .h-hero .h-btn span {
+    margin-left: 0;
+  }
 }
 
 /* --------------------------------------------------------------------------- 2 manifesto */
@@ -933,46 +837,6 @@
 
 /* ------------------------------------------------------------------------------ narrow */
 
-@media (max-width: 900px) {
-  /* Stacked: the copy first, and the H in whatever height it leaves. */
-  .h-hero-grid {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    padding-top: calc(var(--vp-nav-height) + clamp(20px, 4svh, 48px));
-    padding-bottom: clamp(16px, 4svh, 40px);
-  }
-  .h-hero-art {
-    flex: 1 1 auto;
-    height: auto;
-    min-height: 0;
-  }
-  /* Sized by the height as much as the width, so a short phone still has room for the H. */
-  .h-hero .h-display {
-    font-size: clamp(34px, min(10vw, 6.4svh), 60px);
-  }
-  .h-hero .h-kicker {
-    margin-bottom: 12px;
-  }
-  .h-hero .h-lead {
-    margin-top: 14px;
-    font-size: clamp(15px, min(4.2vw, 2.6svh), 19px);
-  }
-  .h-hero-copy .h-actions {
-    margin-top: 20px;
-    gap: 10px;
-  }
-  .h-hero .h-btn {
-    height: 46px;
-    padding: 0 20px;
-    font-size: 15px;
-  }
-  .h-cue {
-    display: none;
-  }
-}
-
 @media (max-width: 960px) {
   /* The picture rides at the top of the window, the paragraphs scroll under it. */
   .h-stack-grid {
@@ -1022,8 +886,6 @@
   .h-step {
     opacity: 1;
   }
-  .h-load,
-  .h-cue span,
   .h-caret,
   .h-marquee-row {
     animation: none;
