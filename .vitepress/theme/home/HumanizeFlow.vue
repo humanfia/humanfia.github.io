@@ -124,10 +124,12 @@ onBeforeUnmount(() => clearTimeout(reset))
             <circle class="pulse" cx="453" cy="208" r="14" />
           </g>
         </svg>
-        <div class="detail" aria-live="polite">
-          <h3 :key="selected">{{ steps[selected].title }}</h3>
-          <p>{{ steps[selected].detail }}</p>
-          <a :href="steps[selected].source">{{ steps[selected].example }} <span class="h-external" aria-hidden="true" /></a>
+        <div class="details" aria-live="polite" aria-atomic="true">
+          <div v-for="(step, i) in steps" :key="step.name" class="detail" :class="{ current: selected === i }">
+            <h3>{{ step.title }}</h3>
+            <p>{{ step.detail }}</p>
+            <a :href="step.source">{{ step.example }} <span class="h-external" aria-hidden="true" /></a>
+          </div>
         </div>
       </div>
       <div class="start">
@@ -229,7 +231,7 @@ svg {
   stroke-width: 5;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .play h3 {
+  .play .current h3 {
     animation: enter .24s var(--h-ease);
   }
   .play .pulse, .play .meter, .play .lift {
@@ -261,6 +263,16 @@ svg {
 }
 @keyframes recover {
   from { stroke-dashoffset: 460; }
+}
+/* Let the tallest step size the row, but only expose the selected step and its link. */
+.details {
+  display: grid;
+}
+.detail {
+  grid-area: 1 / 1;
+}
+.detail:not(.current) {
+  visibility: hidden;
 }
 h3 {
   font-size: clamp(26px, 2.5vw, 38px);
