@@ -115,7 +115,7 @@ const GROUPS: Group[] = [
   {
     id: 'kda',
     name: 'KDA',
-    href: '/flows/kda',
+    href: '/kda/',
     what: 'Kernel Design Agents. Agents that research, write and profile GPU kernels, judged by speed on real hardware.',
     members: [
       { who: 'DongyunZou', role: 'Lead. The workflow, and the MLSys 2026 FlashInfer contest entries.' },
@@ -129,7 +129,7 @@ const GROUPS: Group[] = [
   {
     id: 'hoa',
     name: 'HOA',
-    href: '/flows/hoa',
+    href: '/hoa/',
     what: 'Humanfia Olympiad Agents. Mathematics, physics and quantum information, checked by Lean 4.',
     members: [
       { who: 'ZhengyangZhang06', role: 'Lead. PutnamBench, IMO 2026 and both Lean-Eval runs.' },
@@ -143,7 +143,7 @@ const GROUPS: Group[] = [
     id: 'hma',
     formerly: 'hka',
     name: 'HMA',
-    href: '/flows/hma',
+    href: '/hma/',
     what: 'Humanize MLE Agents. Two native coding agents take turns over one workspace, and medal more often than either alone.',
     members: [
       { who: 'antoinegg1', role: 'Co-lead. The method, the paper experiments, and the Kaggle entries and audit before them.' },

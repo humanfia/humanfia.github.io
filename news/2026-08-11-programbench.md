@@ -59,7 +59,7 @@ averages a **14.2% improvement** over the single-shot baseline.
 
 ## The loop
 
-The arrangement is a [Ralph loop](/flows/ralph-loop) with a reviewer in it, the shape RLCR
+The arrangement is a [Ralph loop](/flowverse/ralph-loop) with a reviewer in it, the shape RLCR
 Flow was built around: one agent builds, a second model reads what it built, and the review goes
 back as the next round's work. Neither model is changed. Only who is asked what, and in what
 order, is.
@@ -129,4 +129,4 @@ we do not yet know where it goes.
 
 Finding that out, rather than guessing, is what FlowBench is for.
 
-[ProgramBench](https://programbench.com/) · [The flows](/flows/)
+[ProgramBench](https://programbench.com/) · [The flows](/flowverse/)

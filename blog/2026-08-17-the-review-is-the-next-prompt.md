@@ -7,7 +7,7 @@ authors:
 tag: Method
 ---
 
-[RLAR](/flows/rlar) is a loop of about fifty lines. Two decisions in it are the reason it works,
+[RLAR](/flowverse/rlar) is a loop of about fifty lines. Two decisions in it are the reason it works,
 and both sound like details until you watch a hundred hours of runs without them.
 
 <AnimatedDiagram
@@ -152,6 +152,6 @@ The one agent whose job is scepticism is the one whose language the actor hears.
 None of this is expensive: one loop and one skill file. We are writing it down because the cheap
 decisions are the ones people skip.
 
-[Read the flow](/flows/rlar) ·
+[Read the flow](/flowverse/rlar) ·
 [Read the source](https://github.com/humanfia/humanize/tree/main/src/hmz/flows/builtin/rlar) ·
 [Run it](/humanize/)

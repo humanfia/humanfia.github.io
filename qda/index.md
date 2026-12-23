@@ -1,7 +1,6 @@
 ---
 title: "QDA: Quantization Design Agents"
 description: LLM quantization recipes, designed by an agent. A coding agent proposes a recipe for each model and precision, QDA builds and scores it in minutes, and the best one ships as a checkpoint that stock vLLM or llama.cpp loads.
-pageClass: flow-page
 ---
 
 <!--
@@ -89,4 +88,4 @@ running it on a shared machine.
 }
 ```
 
-QDA is Apache-2.0. See also: [HOA](/flows/hoa) · [KDA](/flows/kda) · [HMA](/flows/hma)
+QDA is Apache-2.0. See also: [HOA](/hoa/) · [KDA](/kda/) · [HMA](/hma/)

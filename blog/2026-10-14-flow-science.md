@@ -63,8 +63,8 @@ local optimum to a better one.
 
 | Problem class | What "done" means | Flow family |
 | --- | --- | --- |
-| Constraint satisfaction | any solution that passes every check | [RLCR](/flows/rlcr), the [Ralph loop](/flows/ralph-loop) |
-| Optimization | the best solution found | [Flame-Chase](/flows/flame-chase#flame-chase), [Parallel Flame-Chase](/flows/flame-chase#parallel) |
+| Constraint satisfaction | any solution that passes every check | [RLCR](/flowverse/humanize1), the [Ralph loop](/flowverse/ralph-loop) |
+| Optimization | the best solution found | [Flame-Chase](/flowverse/flame-chase), [Parallel Flame-Chase](/flowverse/flame-chase) |
 | Decision | a yes or no, with a certificate | open |
 | Prediction | a calibrated estimate | open |
 | Game-theoretic | a strategy that holds against others | open |

@@ -500,3 +500,59 @@ a.card:hover {
     navigation: none;
   }
 }
+
+/* ---------------------------------------------------------------------------------------
+   Role and state tokens for `.flow-ui` figures (used by ManifestoScene and HMA figures).
+   --------------------------------------------------------------------------------------- */
+
+.flow-ui {
+  --flow-mark: var(--hf-pink, #ec6fa3);
+  --flow-maker: #0e8696;
+  --flow-partner: #8b72d6;
+  --flow-checker: var(--flow-mark);
+  --flow-steward: #b8862a;
+  --flow-human: var(--vp-c-text-1);
+  --flow-program: #6b7a82;
+
+  --flow-done: #2a9468;
+  --flow-fail: #cf3552;
+  --flow-budget: #c99232;
+  --flow-you: var(--vp-c-text-1);
+
+  --flow-accent: var(--flow-mark);
+  --flow-ink: var(--vp-c-text-1);
+  --flow-ink-2: var(--vp-c-text-2);
+  --flow-ink-3: var(--vp-c-text-3);
+  --flow-card: var(--vp-c-bg);
+  --flow-panel: var(--vp-c-bg-soft);
+  --flow-panel-edge: var(--vp-c-divider);
+
+  --flow-plate: color-mix(in srgb, var(--vp-c-text-1) 4%, transparent);
+  --flow-plate-edge: color-mix(in srgb, var(--vp-c-text-1) 22%, transparent);
+  --flow-rail: color-mix(in srgb, var(--vp-c-text-1) 14%, transparent);
+  --flow-plane: var(--vp-c-text-1);
+}
+
+.dark .flow-ui,
+.dark.flow-ui {
+  --flow-mark: var(--hf-pink, #ff94c2);
+  --flow-maker: #4fd8ea;
+  --flow-partner: #b9a6f5;
+  --flow-steward: #f2c862;
+  --flow-program: #94a3aa;
+
+  --flow-done: #5fdca3;
+  --flow-fail: #ff6f88;
+  --flow-budget: #f2c862;
+
+  --flow-plate: color-mix(in srgb, var(--vp-c-text-1) 5%, transparent);
+  --flow-plate-edge: color-mix(in srgb, var(--vp-c-text-1) 20%, transparent);
+  --flow-rail: color-mix(in srgb, var(--vp-c-text-1) 13%, transparent);
+}
+
+.flow-ui .k-maker { --hue: var(--flow-maker); }
+.flow-ui .k-partner { --hue: var(--flow-partner); }
+.flow-ui .k-checker { --hue: var(--flow-checker); }
+.flow-ui .k-steward { --hue: var(--flow-steward); }
+.flow-ui .k-human { --hue: var(--flow-human); }
+.flow-ui .k-program { --hue: var(--flow-program); }

@@ -68,17 +68,17 @@ the post layout and every component in the kit.
 
 Every project has one page, or one site.
 
-- A project **built as a flow** (HOA, KDA, HMA, QDA) is a page in the flow catalogue:
-  `flows/hoa.md` is [humanfia.ai/flows/hoa](https://humanfia.ai/flows/hoa), and its card on
-  /flows/ comes from `PROJECT_FLOWS` in `.vitepress/theme/flows.ts`. Their old addresses,
-  `/hoa/`, `/kda/`, `/hma/` and `/projects/<project>.html`, are redirects in `public/`.
-- Any other project **without documentation** is a page here, at `humanfia.ai/<project>/`.
-- A project **with documentation** keeps it in its own repository and publishes it with GitHub
-  Pages. Because this repository is the organisation's Pages site (`humanfia.github.io`) and
-  `public/CNAME` gives it the domain, GitHub serves that build at `humanfia.ai/<repository>/`.
-  Its front page is the project's page; there is no second one here.
+- A project **without documentation** (HOA, KDA, HMA, QDA) is a page here, at
+  `humanfia.ai/<project>/` (`hoa/index.md`, `kda/index.md`, `hma/index.md`, `qda/index.md`).
+  Old `/flows/<project>` and `/projects/<project>.html` addresses are redirects in `public/`.
+- A project **with documentation** (or an independent catalogue) keeps it in its own repository and
+  publishes it with GitHub Pages. Because this repository is the organisation's Pages site
+  (`humanfia.github.io`) and `public/CNAME` gives it the domain, GitHub serves that build at
+  `humanfia.ai/<repository>/`. Its front page is the project's page; there is no second one here.
   [humanfia.ai/humanize/](https://humanfia.ai/humanize/) is
-  [humanfia/humanize](https://github.com/humanfia/humanize)'s `docs/`, and
+  [humanfia/humanize](https://github.com/humanfia/humanize)'s `docs/`,
+  [humanfia.ai/flowverse/](https://humanfia.ai/flowverse/) is
+  [humanfia/flowverse](https://github.com/humanfia/flowverse)'s `site/`, and
   [humanfia.ai/kda-wishlist/](https://humanfia.ai/kda-wishlist/) is
   [humanfia/kda-wishlist](https://github.com/humanfia/kda-wishlist).
 

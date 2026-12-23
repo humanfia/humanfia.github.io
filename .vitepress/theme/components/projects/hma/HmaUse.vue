@@ -1,7 +1,5 @@
 <script setup lang="ts">
-// Reproduce it, or use it: the experiment code on one side, the method as a flow on the other,
-// and that flow playing under them in the site's own flow player.
-import FlowPlayer from '../../flow/FlowPlayer.vue'
+// Reproduce it, or use it: the experiment code on one side, the method as a flow on the other.
 import { vReveal } from '../../../home/motion'
 </script>
 
@@ -19,10 +17,10 @@ import { vReveal } from '../../../home/motion'
           <h3>The paper's experiment code</h3>
           <p>Baselines, HMA, ablations and external comparisons, with scripts for the tables and figures.</p>
         </a>
-        <a class="hma-plate ink" href="/flows/flame-chase#fixed-interrupt" v-reveal="100">
+        <a class="hma-plate ink" href="/flowverse/flame-chase" v-reveal="100">
           <p class="hma-mini">Use · a Humanize flow</p>
           <h3>Fixed-interrupt Flame-Chase</h3>
-          <p>The same method as a <span class="u">Humanize</span> flow, <code>flame_chasoid:fixed_interrupt</code>. It plays below.</p>
+          <p>The same method as a <span class="u">Humanize</span> flow, <code>flame_chase</code> with <code>interrupt_mode=fixed_k</code>.</p>
         </a>
       </div>
       <p class="hma-fine">
@@ -30,10 +28,6 @@ import { vReveal } from '../../../home/motion'
         <a href="https://github.com/humanfia/hma/blob/main/docs/verification.md" target="_blank" rel="noreferrer">validation record</a>
         lists what has been checked. More on <a href="/humanize/">Humanize</a>.
       </p>
-
-      <div class="hma-player" v-reveal>
-        <FlowPlayer flow="fixed_interrupt_flame_chase" />
-      </div>
     </div>
   </section>
 </template>

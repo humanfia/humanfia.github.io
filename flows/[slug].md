@@ -1,5 +1,0 @@
----
-pageClass: flow-page
----
-
-<!-- @content -->

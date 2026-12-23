@@ -269,7 +269,7 @@ produced kernels like this on the way to KDA². Six gates now stop them before r
 <template #why>
 
 KDA runs on our flows: its first runs used RLCR Flow, then a Claude Code plugin, now the
-[RLCR](/flows/rlcr) flow, and KDA² runs on [Humanize](/humanize/) flows. Results come from outside
+[RLCR](/flowverse/humanize1) flow, and KDA² runs on [Humanize](/humanize/) flows. Results come from outside
 benchmarks and from pull requests that upstream maintainers merged.
 
 </template>

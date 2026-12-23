@@ -83,7 +83,7 @@ intelligence, debugging, subagents, browser control, review, memory and broad mo
 </PostCard>
 <PostCard kicker="Feedback loop" title="RLCR Flow">
 
-[The disciplined loop](/flows/rlcr). Claude implements, Codex independently reviews, and
+[The disciplined loop](/flowverse/humanize1). Claude implements, Codex independently reviews, and
 review findings cycle back into implementation. The human stays responsible for the plan and the
 final decision.
 
@@ -98,7 +98,7 @@ we recommended Claude as builder and Codex as reviewer.
 ## Beyond general software: Kernel Design Agents
 
 The same workflow architecture can be specialised for high-value domains.
-[KDA](/flows/kda), Kernel Design Agents, applies iterative generation, benchmarking, review
+[KDA](/kda/), Kernel Design Agents, applies iterative generation, benchmarking, review
 and refinement to produce optimised kernels at scale.
 
 This is where agent workflows become more than coding assistance. They become repeatable
@@ -125,7 +125,7 @@ comparison was added in October 2026.</Sidenote>
 <template #after>
 <table class="sw-table"><thead><tr><th>#</th><th>By October</th></tr></thead><tbody>
 <tr><th>1</th><td><strong>Execution:</strong> <a href="/humanize/">Humanize</a>, driving your CLIs</td></tr>
-<tr><th>2</th><td><strong>The loop:</strong> <a href="/flows/rlcr">RLCR</a>, <a href="/flows/rlar">RLAR</a> and more <a href="/flows/">flows</a></td></tr>
+<tr><th>2</th><td><strong>The loop:</strong> <a href="/flowverse/humanize1">RLCR</a>, <a href="/flowverse/rlar">RLAR</a> and more <a href="/flowverse/">flows</a></td></tr>
 <tr><th>3</th><td><strong>Review:</strong> any CLI, fresh every round</td></tr>
 <tr><th>4</th><td><strong>Domains:</strong> KDA, HOA and HMA</td></tr>
 <tr><th>5</th><td><strong>Measurement:</strong> FlowBench, ranking flows</td></tr>
@@ -248,14 +248,14 @@ timeline. The command line, the terminal interface, the daemon that keeps runs a
 terminal closes, and the Python SDK are all ways into that one runtime, not copies of it. Its
 documentation is at [humanfia.ai/humanize](/humanize/).
 
-**Flows.** [The flows](/flows/): [RLAR](/flows/rlar), [Flame-Chase](/flows/flame-chase),
-[Ralph loop](/flows/ralph-loop) and the other loops built in, [RLCR](/flows/rlcr),
+**Flows.** [The flows](/flowverse/): [RLAR](/flowverse/rlar), [Flame-Chase](/flowverse/flame-chase),
+[Ralph loop](/flowverse/ralph-loop) and the other loops built in, [RLCR](/flowverse/humanize1),
 and every flow the [flowverse](https://github.com/humanfia/flowverse) lists. The loops everyone
 already uses are kept alongside ours, so that a comparison is a flag rather than a
 reimplementation.
 
-**Applications.** [HOA](/flows/hoa) for olympiad mathematics, [KDA](/flows/kda) for GPU
-kernels and [HMA](/flows/hma) for machine-learning engineering. Each was chosen because the
+**Applications.** [HOA](/hoa/) for olympiad mathematics, [KDA](/kda/) for GPU
+kernels and [HMA](/hma/) for machine-learning engineering. Each was chosen because the
 scoreboard belongs to somebody else.
 
 ## Why the benchmark is a layer and not a report

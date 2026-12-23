@@ -58,7 +58,7 @@ type Section = keyof typeof SECTIONS
 // this one does not own, and it went stale the moment that site moved a page.
 const NAV = [
   HUMANIZE_LINK,
-  { text: 'Flows', link: '/flows/', activeMatch: '/flows/' },
+  { text: 'Flowverse', link: '/flowverse/', target: '_self' },
   { text: 'Blog', link: '/blog/', activeMatch: '/blog/' },
   { text: 'News', link: '/news/', activeMatch: '/news/' },
   { text: 'About', link: '/about/', activeMatch: '/about/' },

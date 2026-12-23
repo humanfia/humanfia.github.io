@@ -11,6 +11,8 @@ import { readdir, readFile } from 'node:fs/promises'
 import { join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import { OTHER_SITES } from './other-sites.ts'
+
 const DIST = fileURLToPath(new URL('./dist/', import.meta.url))
 const DOCS = fileURLToPath(new URL('../', import.meta.url))
 const SKIP = new Set(['node_modules', '.vitepress', 'tapes', 'public'])
@@ -50,7 +52,7 @@ for (const doc of await walk(DOCS, '.md')) {
   for (const [, target] of text.matchAll(/\]\(([^)\s]+)\)/g)) {
     if (target.startsWith('http')) continue
     // Another repository's site under this domain: not in this build. `pnpm check:docs` fetches it.
-    if (/^\/(?:humanize|kda-wishlist)(?:\/|#|$)/.test(target)) continue
+    if (new RegExp(`^/(?:${OTHER_SITES.join('|')})(?:/|#|$)`).test(target)) continue
     const [base, fragment] = target.split('#')
     if (!fragment) continue
     // A directory's index is reachable as `/flows/`, `/flows` and `/flows/index.md`, and all

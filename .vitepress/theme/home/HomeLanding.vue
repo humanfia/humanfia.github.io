@@ -66,7 +66,7 @@ const STEPS = [
     tag: 'Flows',
     title: 'Flows are open-source Python.',
     body: 'A flow is a directory of Python: which agents take turns, what each is asked, and when it stops. RLAR, Flame Chase, the Ralph loop and the rest are open source, to read, fork or improve on.',
-    link: { text: 'Browse the flowverse', href: 'https://github.com/humanfia/flowverse' },
+    link: { text: 'Browse the flowverse', href: '/flowverse/' },
   },
   {
     tag: 'Runtime',

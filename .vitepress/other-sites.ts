@@ -12,10 +12,10 @@
 //
 // A repository's path wins over a route of this site, so no page here may start with one of
 // these names -- and a repository named like a route here (`flows`, `blog`, `news`, `about`,
-// `hoa`, `hma`, `kda`, `flowbench`) must not turn Pages on.
+// `hoa`, `hma`, `kda`, `qda`, `flowbench`) must not turn Pages on.
 //
 // Imported by the config, the theme and the checks, so it imports nothing.
-export const OTHER_SITES = ['humanize', 'kda-wishlist']
+export const OTHER_SITES = ['humanize', 'flowverse', 'kda-wishlist']
 
 /** Whether a path of this origin belongs to another repository's build. */
 export const isOtherSite = (path: string) =>
