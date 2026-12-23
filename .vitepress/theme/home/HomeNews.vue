@@ -10,7 +10,8 @@ const latest = posts.filter(post => post.kind === 'news').slice(0, 5)
       <header>
         <h2 id="news-title" class="h-h2">News</h2>
         <a class="h-link" href="/news/">All news <span aria-hidden="true">→</span></a>
-        <a class="h-link" href="/news/feed.rss" target="_self">RSS</a>
+        <a class="h-link" href="/news/feed.rss" target="_blank" rel="noopener noreferrer"
+          aria-label="RSS feed for news (opens in a new tab)">RSS</a>
       </header>
       <div class="stories">
         <a v-for="(post, i) in latest" :key="post.url" :href="post.url" class="story">
