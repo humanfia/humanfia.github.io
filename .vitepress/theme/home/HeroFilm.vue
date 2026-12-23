@@ -185,6 +185,11 @@ button:hover {
     margin-top: 0;
   }
 }
+@media (max-height: 600px) and (max-width: 480px) {
+  .film > svg {
+    max-height: max(140px, 25svh);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   figcaption {
     display: none;
