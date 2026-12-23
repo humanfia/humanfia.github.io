@@ -83,7 +83,7 @@ intelligence, debugging, subagents, browser control, review, memory and broad mo
 </PostCard>
 <PostCard kicker="Feedback loop" title="RLCR Flow">
 
-[The disciplined loop](/flowverse/humanize1). Claude implements, Codex independently reviews, and
+[The disciplined loop](/flowverse/humanize-rlcr). Claude implements, Codex independently reviews, and
 review findings cycle back into implementation. The human stays responsible for the plan and the
 final decision.
 
@@ -125,7 +125,7 @@ comparison was added in October 2026.</Sidenote>
 <template #after>
 <table class="sw-table"><thead><tr><th>#</th><th>By October</th></tr></thead><tbody>
 <tr><th>1</th><td><strong>Execution:</strong> <a href="/humanize/">Humanize</a>, driving your CLIs</td></tr>
-<tr><th>2</th><td><strong>The loop:</strong> <a href="/flowverse/humanize1">RLCR</a>, <a href="/flowverse/rlar">RLAR</a> and more <a href="/flowverse/">flows</a></td></tr>
+<tr><th>2</th><td><strong>The loop:</strong> <a href="/flowverse/humanize-rlcr">RLCR</a>, <a href="/flowverse/rlar">RLAR</a> and more <a href="/flowverse/">flows</a></td></tr>
 <tr><th>3</th><td><strong>Review:</strong> any CLI, fresh every round</td></tr>
 <tr><th>4</th><td><strong>Domains:</strong> KDA, HOA and HMA</td></tr>
 <tr><th>5</th><td><strong>Measurement:</strong> FlowBench, ranking flows</td></tr>
@@ -249,7 +249,7 @@ terminal closes, and the Python SDK are all ways into that one runtime, not copi
 documentation is at [humanfia.ai/humanize](/humanize/).
 
 **Flows.** [The flows](/flowverse/): [RLAR](/flowverse/rlar), [Flame-Chase](/flowverse/flame-chase),
-[Ralph loop](/flowverse/ralph-loop) and the other loops built in, [RLCR](/flowverse/humanize1),
+[Ralph loop](/flowverse/ralph-loop) and the other loops built in, [RLCR](/flowverse/humanize-rlcr),
 and every flow the [flowverse](https://github.com/humanfia/flowverse) lists. The loops everyone
 already uses are kept alongside ours, so that a comparison is a flag rather than a
 reimplementation.

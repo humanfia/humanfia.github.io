@@ -42,7 +42,7 @@ const REPO = 'https://github.com/humanfia/hoa'
         <p>
           All runs are flows on <a href="/humanize/">Humanize</a>. PutnamBench is a Ralph
           loop with Codex as worker and reviewer. Lean-Eval uses HOA's agents with the
-          <a href="/flowverse/humanize1">RLCR Flow</a>. These runs shaped
+          <a href="/flowverse/humanize-rlcr">RLCR Flow</a>. These runs shaped
           <a href="/flowverse/rlar">RLAR</a> and the other
           <a href="/flowverse/">flows</a>.
         </p>
