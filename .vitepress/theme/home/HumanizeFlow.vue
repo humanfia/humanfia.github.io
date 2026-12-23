@@ -33,6 +33,14 @@ const steps = [
   },
 ]
 const selected = ref(0)
+function selectBoundary(event: KeyboardEvent) {
+  if (event.key !== 'Home' && event.key !== 'End') return
+  event.preventDefault()
+  const options = (event.currentTarget as HTMLFieldSetElement).querySelectorAll('input')
+  selected.value = event.key === 'Home' ? 0 : options.length - 1
+  options[selected.value].focus()
+}
+
 const panel = ref<HTMLElement | null>(null)
 const play = ref(false)
 onFirstSight(panel, () => play.value = true, .15)
@@ -63,7 +71,7 @@ onBeforeUnmount(() => clearTimeout(reset))
         </div>
         <p class="h-lead">Call coding agents like functions. The agents decide how to do each job. Your Python program decides what happens next.</p>
       </header>
-      <fieldset>
+      <fieldset @keydown="selectBoundary">
         <legend class="visually-hidden">Explore the Humanize runtime</legend>
         <label v-for="(step, i) in steps" :key="step.name" :class="{ current: selected === i }">
           <input v-model="selected" type="radio" name="mechanism" :value="i" class="visually-hidden" />
@@ -117,9 +125,9 @@ onBeforeUnmount(() => clearTimeout(reset))
           </g>
         </svg>
         <div class="detail" aria-live="polite">
-          <h3>{{ steps[selected].title }}</h3>
+          <h3 :key="selected">{{ steps[selected].title }}</h3>
           <p>{{ steps[selected].detail }}</p>
-          <a :href="steps[selected].source">{{ steps[selected].example }} <span aria-hidden="true">↗</span></a>
+          <a :href="steps[selected].source">{{ steps[selected].example }} <span class="h-external" aria-hidden="true" /></a>
         </div>
       </div>
       <div class="start">
@@ -127,14 +135,17 @@ onBeforeUnmount(() => clearTimeout(reset))
           <code>{{ install }}</code>
           <button type="button" aria-live="polite" @click="copy">{{ feedback }}</button>
         </div>
-        <a class="h-link" href="https://github.com/humanfia/papers/blob/main/humanize-paper-v2.pdf">Read the paper ↗</a>
-        <a class="h-link" href="/flowverse/">Browse Flowverse →</a>
+        <a class="h-link" href="https://github.com/humanfia/papers/blob/main/humanize-paper-v2.pdf">Read the paper <span class="h-external" aria-hidden="true" /></a>
+        <a class="h-link" href="https://humanfia.ai/flowverse/">Browse Flowverse →</a>
       </div>
     </div>
   </section>
 </template>
 
 <style scoped>
+.h-section {
+  padding-bottom: clamp(44px, 5vw, 80px);
+}
 header, .panel {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -218,6 +229,9 @@ svg {
   stroke-width: 5;
 }
 @media (prefers-reduced-motion: no-preference) {
+  .play h3 {
+    animation: enter .24s var(--h-ease);
+  }
   .play .pulse, .play .meter, .play .lift {
     animation: expand .65s var(--h-ease) calc(var(--i, 0) * .13s) backwards;
   }
@@ -231,6 +245,9 @@ svg {
     stroke-dasharray: 460;
     animation: recover 1.35s ease-in-out;
   }
+}
+@keyframes enter {
+  from { transform: translateY(5px); opacity: .6; }
 }
 @keyframes expand {
   from { transform: scale(0); }
@@ -286,6 +303,7 @@ code::before {
   color: var(--h-green);
 }
 button {
+  min-width: 102px;
   border: 1px solid var(--hf-paper-3);
   padding: 9px;
   font-size: 14px;

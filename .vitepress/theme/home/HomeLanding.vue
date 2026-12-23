@@ -6,7 +6,7 @@ import HumanizeFlow from './HumanizeFlow.vue'
 
 const GITHUB = 'https://github.com/humanfia'
 const REPO = 'https://github.com/humanfia/humanize'
-const DOCS = '/humanize/'
+const DOCS = 'https://humanfia.ai/humanize/'
 </script>
 
 <template>
@@ -18,7 +18,7 @@ const DOCS = '/humanize/'
         <p class="h-lead">Write a flow in Python. Let Humanize coordinate coding agents across sessions, workspaces and machines.</p>
         <div class="h-actions">
           <a class="h-btn h-btn-primary" :href="DOCS">Get started <span aria-hidden="true">→</span></a>
-          <a class="h-btn h-btn-ghost" :href="GITHUB">GitHub <span aria-hidden="true">↗</span></a>
+          <a class="h-btn h-btn-ghost" :href="GITHUB">GitHub <span class="h-external" aria-hidden="true" /></a>
         </div>
       </div>
       <HeroFilm />
@@ -37,7 +37,7 @@ const DOCS = '/humanize/'
         </p>
         <div class="h-actions h-center">
           <a class="h-btn h-btn-primary" :href="REPO" target="_blank" rel="noreferrer">Humanize on GitHub</a>
-          <a class="h-btn h-btn-ghost" :href="DOCS" target="_blank" rel="noreferrer">Read the docs <span aria-hidden="true">↗</span></a>
+          <a class="h-btn h-btn-ghost" :href="DOCS" target="_blank" rel="noreferrer">Read the docs <span class="h-external" aria-hidden="true" /></a>
         </div>
       </div>
     </section>

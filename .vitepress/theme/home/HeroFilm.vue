@@ -177,4 +177,17 @@ button:hover {
     max-height: min(40svh, 400px);
   }
 }
+@media (max-height: 690px) and (max-width: 480px) {
+  .film > svg {
+    max-height: max(150px, 29svh);
+  }
+  figcaption {
+    margin-top: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  figcaption {
+    display: none;
+  }
+}
 </style>

@@ -43,7 +43,8 @@ onFirstSight(poster, () => active.value = true, .1)
   padding: clamp(48px, 7vw, 96px) 0;
 }
 .dark .vision {
-  background: var(--hf-night);
+  background: var(--hf-slate);
+  border-block: 1px solid var(--h-line);
 }
 .vision::before, .vision::after {
   content: '';
@@ -54,13 +55,13 @@ onFirstSight(poster, () => active.value = true, .1)
   width: 120%;
   height: clamp(32px, 5vw, 80px);
   background: var(--hf-cyan);
-  opacity: .11;
+  opacity: .065;
   transform: rotate(-18.435deg);
 }
 .vision::after {
   height: 1px;
   background: var(--h-green);
-  opacity: .8;
+  opacity: .35;
 }
 header {
   display: grid;

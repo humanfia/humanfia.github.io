@@ -34,7 +34,7 @@
 
 .dark .hf-home-root {
   --h-bg: var(--hf-night-page);
-  --h-bg-alt: var(--hf-night);
+  --h-bg-alt: var(--hf-night-2);
   --h-ink: var(--hf-paper);
   --h-ink-2: var(--hf-paper-2);
   --h-line: color-mix(in srgb, var(--hf-paper) 14%, transparent);
@@ -64,7 +64,7 @@
   background: transparent !important;
 }
 .hf-home .VPNavBar .wrapper {
-  background: color-mix(in srgb, var(--vp-c-bg) 82%, transparent);
+  background: color-mix(in srgb, var(--vp-c-bg) 96%, transparent);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--vp-c-divider);
@@ -155,6 +155,13 @@
   text-decoration: underline !important;
   text-decoration-thickness: 2px !important;
   text-underline-offset: 4px;
+}
+.h-external {
+  display: inline-block;
+  width: .7em;
+  height: .7em;
+  background: currentColor;
+  clip-path: polygon(8% 0, 100% 0, 100% 92%, 84% 92%, 84% 27%, 12% 100%, 0 88%, 73% 16%, 8% 16%);
 }
 
 /* ------------------------------------------------------------------------------- buttons */
@@ -261,6 +268,24 @@
   }
   .h-hero .h-btn span {
     margin-left: 0;
+  }
+}
+
+@media (max-height: 690px) and (max-width: 480px) {
+  .h-hero {
+    padding-top: calc(var(--vp-nav-height) + 16px);
+    padding-bottom: 12px;
+    gap: 12px;
+  }
+  .h-hero .h-display {
+    font-size: clamp(34px, 6.4svh, 44px);
+  }
+  .h-hero .h-lead {
+    font-size: 15px;
+    margin-top: 10px;
+  }
+  .h-hero .h-actions {
+    margin-top: 14px;
   }
 }
 
